@@ -1,0 +1,15 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+
+initialcount = ticket.getLinesCount();
+for (int i = initialcount-1; i > 0; i--) {
+ if(ticket.getLine(i).getProductCategoryID() == null ){
+  ticket.removeline(i);
+ }
+}

@@ -1,0 +1,57 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+ 
+ import uk.chromis.commons.utils.TerminalInfo;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import uk.chromis.data.loader.ConnectionFactory;
+
+
+index = sales.getSelectedIndex(); 
+if (index >= 0) { 
+
+line = ticket.getLine(index); 
+product = line.getProductID();
+units = 0.00;
+
+PreparedStatement statement;
+try {
+statement = ConnectionFactory.getInstance().getConnection().prepareStatement("SELECT units from stockcurrent WHERE location = ? AND product = ?");
+statement.setString(1, TerminalInfo.getLocation());
+statement.setString(1, product);
+ResultSet rs = statement.executeQuery();
+    while (rs.next()){
+        units = rs.getDouble("units");
+    }
+} catch (SQLException ex) {
+    units = 0.00;
+}
+
+
+multiply = 0;
+ 
+if (line.isProductService() == true) {
+    javax.swing.JOptionPane.showMessageDialog(null, "This is a Service and Stock Level is not checked", "Stock Check", JOptionPane.WARNING_MESSAGE);
+} else {
+    
+    for (int i= 0; i < ticket.getLinesCount(); i++) {
+        row = ticket.getLine(i);
+        if (row.getProductID() == product) {
+            multiply = multiply + row.getMultiply();
+        }
+    }
+    diff = units - line.getMultiply() - multiply;
+        if (diff < 0.0) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Not enough stock at this Location " + TerminalInfo.getLocation() + " - Use Stock Diary to Add Stock to Inventory", "Stock Check", JOptionPane.WARNING_MESSAGE);
+        return "Cancel";
+     } else {
+        return null;
+     }
+ }
+ }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.0
+    Copyright 2015-2023 
+
+    http://www.chromis.co.uk
+ -->
+ 
+<output>
+    <display>
+        <line>
+            #if ($ticketline.isProductCom()) 
+                <text align="left" length="15">*${ticketline.printName()}</text>
+            #else
+                 <text align="left" length="15">${ticketline.printName()}</text>
+            #end
+            <text align="right" length="4">x${ticketline.printMultiply()}</text>            
+        </line>
+        <line>
+            <text align="left" length="10">${ticketline.getSingleRetailPrice()} each</text>
+            <text align="right" length="10">${ticketline.printValue()}</text>
+        </line>
+    </display>
+</output>

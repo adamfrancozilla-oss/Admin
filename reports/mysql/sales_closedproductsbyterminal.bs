@@ -1,0 +1,63 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/sales_closedproductsbyterminal");
+
+
+report.setQuery("select " +
+            "closedcash.host, " +
+            "closedcash.datestart, " +
+            "closedcash.dateend, " +
+            "products.reference, " +
+            "products.name as product, " +
+            "ticketlines.soldpriceexc, " +
+            "sum(ticketlines.units) as units, " +
+            "sum((ticketlines.soldprice)*ticketlines.units) as total, " +
+            "sum(ticketlines.taxamount) as tax, " +
+            "ticketlines.linetype as linetype, " +
+            "(select sites.name from sites where sites.guid = closedcash.siteguid) as site " +
+            "from (taxes inner join " +
+            "((products inner join " +
+            "(tickets inner join ticketlines on tickets.id = ticketlines.ticket) " +
+            "on products.id = ticketlines.product) " +
+            "inner join receipts on tickets.id = receipts.id) " +
+            "on taxes.id = ticketlines.taxid) inner join closedcash " +
+            "on receipts.money = closedcash.money " +
+            "where products.salesobject = true and ?(QBF_FILTER) " +
+            "group by closedcash.siteguid, closedcash.host, ticketlines.linetype,  products.reference, products.name, ticketlines.soldpriceexc " +
+            "order by closedcash.siteguid, closedcash.host,  ticketlines.linetype, products.name");
+
+report.addDateParameter("CLOSEDCASH.DATEEND");
+report.addDateParameter("CLOSEDCASH.DATEEND");
+
+report.addSearchField("CLOSEDCASH.HOST");
+report.includeLogo(true);
+
+report;

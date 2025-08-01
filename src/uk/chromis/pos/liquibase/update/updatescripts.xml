@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+
+    <changeSet author="Chromis POS" id="remove systemupdate table ">    
+        <sql>
+            drop table if exists systemupdate
+        </sql>
+    </changeSet>
+      
+    
+    <changeSet author="Chromis POS" id="create updates database">
+        <sql>
+            drop database if exists chromisupdates;
+            create database chromisupdates;  
+            create table chromisupdates.systemupdate (application varchar(30), filehash varchar(50), additionalfiles longblob, updatefile longblob, removeditems blob);   
+        </sql>    
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add version column to terminals">
+        <addColumn tableName="terminals" >  
+            <column afterColumn="terminal_location" 
+                    name="appversion"  
+                    type="varchar(50)" >  
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add kitchenDescription to products table">
+        <addColumn tableName="products" >  
+            <column afterColumn="iskitchen" 
+                    name="kitchendescription"  
+                    type="varchar(100)" >  
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="remove old resources">
+        <sql>delete from resources where id in ('51','52','56')</sql> 
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add discounted flag to ticketlines table">
+        <addColumn tableName="ticketlines" >  
+            <column afterColumn="units" 
+                    name="discounted"  
+                    type="${boolean.type}" 
+                    defaultValueBoolean="false">  
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add default flag to locations table">
+        <addColumn tableName="locations" >  
+            <column afterColumn="description" 
+                    name="defaultlocation"  
+                    type="${boolean.type}" 
+                    defaultValueBoolean="false">  
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="set default flag on locations table">
+        <sql>update locations set defaultlocation = true where systemobject = true</sql> 
+    </changeSet>
+     
+    <changeSet author="Chromis POS" id="add ticketdiscount to tickets table">
+        <addColumn tableName="tickets" >  
+            <column afterColumn="location" 
+                    name="ticketdiscount"  
+                    type="numeric(10,3)" 
+                    defaultValueNumeric="0.00">  
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add extension to resources table">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="resources" columnName="extension" />
+            </not>
+        </preConditions>
+        <addColumn tableName="resources" >  
+            <column afterColumn="content" 
+                    name="extension"  
+                    type="varchar(10)" >                         
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="fix extensions in resources table">
+        <sql>UPDATE resources SET extension = 'txt' WHERE id IN ('0','24','43','45','46','47','48','49','50','53','60');</sql>
+        <sql>UPDATE resources SET extension = 'xml' WHERE id IN ('25','26','27','28','29','30','31','32','33','34','35','36','37','38',
+            '40','41','54','55','58','61','63','65','70','73','74','75','76','77','78','81','82','83','84','86','87','88','90','91');</sql>
+    </changeSet>
+
+</databaseChangeLog>
+

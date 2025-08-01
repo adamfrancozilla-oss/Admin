@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="longblob" dbms="mysql"/>
+    <property name="blob.type" value="longblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+    
+    
+          
+    <changeSet author="Chromis POS" id="Version 1.5.5 - 251604">    
+        <update tableName="applications">
+            <column name="version" value="1.5.5 - 251604"/>   
+            <column name="versionint" valueNumeric="251604"/>         
+        </update>  
+    </changeSet>
+                         
+</databaseChangeLog>
+

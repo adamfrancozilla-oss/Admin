@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="longblob" dbms="mysql"/>
+    <property name="blob.type" value="longblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+  
+	
+    <include file="uk/chromis/pos/liquibase/update/updatescripts.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV145.xml"/>  
+    <include file="uk/chromis/pos/liquibase/update/updateV146.xml"/> 
+    <include file="uk/chromis/pos/liquibase/update/updateV147.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV148.xml"/>
+          
+    <changeSet author="Chromis POS" id="Schema End Marker 1.48" />
+        
+    <include file="uk/chromis/pos/liquibase/update/updatedb_V2.xml"/>
+</databaseChangeLog>
+

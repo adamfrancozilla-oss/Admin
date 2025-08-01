@@ -1,0 +1,24 @@
+#Include elements should not include <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+ 
+<line>
+#if ($ticketline.isProductCom())
+	<text align ="left" length="17">*${ticketline.printName()}</text>
+#else
+	<text align ="left" length="17">${ticketline.printName()}</text>
+#end
+	<text align ="right" length="8">${ticketline.printPrice()}</text>
+#if ($ticketline.getDiscounted().equalsIgnoreCase("yes"))
+	<text align ="right" length="3">(d)</text>
+#else
+	<text align ="right" length="3">   </text>
+#end
+	<text align ="right" length="5">x${ticketline.printMultiply()}</text>
+	<text align ="right" length="9">${ticketline.printValueExcl()}</text>
+</line>

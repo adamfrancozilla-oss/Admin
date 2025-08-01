@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+    
+    
+         
+    <changeSet author="Chromis POS" id="update resources Table entry id = 378100-cb1">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "378100-cb1";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">  
+            <column name="basecontent" valueBlobFile="../../templates/script.CustomCodeProcessor.bsh"/>  
+            <where>id = "378100-cb1"</where>
+        </update> 
+    </changeSet>            
+  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 0">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "0";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">        
+            <column name="basecontent" valueBlobFile="../../templates/Menu.Root.txt"/>
+            <where>id = "0"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 1">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "1";
+            </sqlCheck>
+        </preConditions>                
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.2.png"/>
+            <where>id = "1"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 2">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "2";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.1.png"/>
+            <where>id = "2"</where>
+        </update>       
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 3">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "3";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.50.png"/>
+            <where>id = "3"</where>
+        </update>
+    </changeSet>            
+   
+    <changeSet author="Chromis POS" id="update resources Table entry id = 4">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "4";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.20.png"/>
+            <where>id = "4"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 5">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "5";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.10.png"/>
+            <where>id = "5"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 6">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "6";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.05.png"/>
+            <where>id = "6"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 7">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "7";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.02.png"/>
+            <where>id = "7"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 8">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "8";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/coin.01.png"/>
+            <where>id = "8"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 9">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "9";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.cash.png"/>
+            <where>id = "9"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 10">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "10";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.cashdrawer.png"/>
+            <where>id = "10"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 11">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "11";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.discount.png"/>
+            <where>id = "11"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 12">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "12";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.empty.png"/>
+            <where>id = "12"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 13">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "13";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.heart.png"/>
+            <where>id = "13"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 14">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "14";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.no_photo.png"/>
+            <where>id = "14"</where>
+        </update>
+    </changeSet>            
+  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 15">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "15";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.kit_print.png"/>
+            <where>id = "15"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 16">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "16";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.refundit.png"/>
+            <where>id = "16"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 17">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "17";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.run_script.png"/>
+            <where>id = "17"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 18">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "18";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.ticket_print.png"/>
+            <where>id = "18"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 19">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "19";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/img.user.png"/>
+            <where>id = "19"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 20">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "20";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/note.50.png"/>
+            <where>id = "20"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 21">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "21";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/note.20.png"/>
+            <where>id = "21"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 22">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "22";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/note.10.png"/>
+            <where>id = "22"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 23">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "23";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/note.5.png"/>
+            <where>id = "23"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 24">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "24";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/payment.cash.txt"/>
+            <where>id = "24"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 25">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "25";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.CloseCash.xml"/>
+            <where>id = "25"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 26">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "26";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.CustomerPaid.xml"/>
+            <where>id = "26"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 27">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "27";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.CustomerPaid2.xml"/>
+            <where>id = "27"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 28">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "28";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.FiscalTicket.xml"/>
+            <where>id = "28"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 29">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "29";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Inventory.xml"/>
+            <where>id = "29"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 30">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "30";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.OpenDrawer.xml"/>
+            <where>id = "30"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 31">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "31";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.PartialCash.xml"/>
+            <where>id = "31"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 32">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "32";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Product.xml"/>
+            <where>id = "32"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 33">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "3";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.Start.xml"/>
+            <where>id = "33"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 34">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "34";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Ticket.xml"/>
+            <where>id = "34"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 35">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "35";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.Ticket2.xml"/>
+            <where>id = "35"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 36">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "36";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.TicketChange.xml"/>
+            <where>id = "36"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 37">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "37";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TicketKitchen.xml"/>
+            <where>id = "37"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 38">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "38";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.TicketLine.xml"/>
+            <where>id = "38"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 40">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "40";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TicketPreview.xml"/>
+            <where>id = "40"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 41">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "41";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.TicketTotal.xml"/>
+            <where>id = "41"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 42">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "42";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/printer.ticket.logo.png"/>
+            <where>id = "42"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 43">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "43";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.AddLineNote.txt"/>
+            <where>id = "43"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 44">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "44";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.Event.Total.txt"/>
+            <where>id = "44"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 45">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "45";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.linediscount.txt"/>
+            <where>id = "45"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 46">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "46";
+            </sqlCheck>
+        </preConditions>        
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.ReceiptConsolidate.txt"/>
+            <where>id = "46"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 47">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "47";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.Refundit.txt"/>
+            <where>id = "47"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 48">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "48";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.SendOrder.txt"/>
+            <where>id = "48"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 49">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "49";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.ServiceCharge.txt"/>
+            <where>id = "49"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 50">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "50";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+
+            <column name="basecontent" valueBlobFile="../../templates/script.SetPerson.txt"/>
+            <where>id = "50"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 53">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "53";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/script.totaldiscount.txt"/>
+            <where>id = "51"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 54">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "54";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.Buttons.xml"/>
+            <where>id = "54"</where>
+        </update>
+    </changeSet>            
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 55">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "55";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.Close.xml"/>
+            <where>id = "55"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 58">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "58";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineIncTaxes.xml"/>
+            <where>id = "58"</where>
+        </update>
+    </changeSet>            
+ 
+    <changeSet author="Chromis POS" id="update resources Table entry id = 59">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "59";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/window.logo.png"/>
+            <where>id = "59"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 60">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "60";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+
+            <column name="basecontent" valueBlobFile="../../templates/Window.Title.txt"/>
+            <where>id = "60"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 61">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "61";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+ 
+            <column name="basecontent" valueBlobFile="../../templates/Printer.ReprintLastTicket.xml"/>
+            <where>id = "61"</where>
+        </update>
+    </changeSet>            
+  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 62">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "62";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/chromislogo.png"/>
+            <where>id = "62"</where>
+        </update>
+    </changeSet>        
+                       
+    <changeSet author="Chromis POS" id="update resources Table entry id = 63">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "63";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TicketRefund.xml"/>
+            <where>id = "63"</where>
+        </update> 
+    </changeSet>            
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 65">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "65";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineDisplay.xml"/>
+            <where>id = "65"</where>
+        </update>  
+    </changeSet>            
+               
+    <changeSet author="Chromis POS" id="update resources Table entry id = 70">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "70";
+            </sqlCheck>
+        </preConditions>              
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.Message.xml"/>
+            <where>id = "70"</where>
+        </update>  
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 74">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "74";
+            </sqlCheck>
+        </preConditions>      
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Header.xml"/>
+            <where>id = "74"</where>
+        </update>
+    </changeSet>            
+ 
+    <changeSet author="Chromis POS" id="update resources Table entry id = 75">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "75";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Footer.xml"/>
+            <where>id = "75"</where>
+        </update>
+    </changeSet>            
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 76">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "76";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Barcode.xml"/>
+            <where>id = "76"</where>
+        </update>        
+    </changeSet>            
+   
+    <changeSet author="Chromis POS" id="update resources Table entry id = 77">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "77";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Layaway.xml"/>
+            <where>id = "77"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 78">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "78";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Payments.xml"/>
+            <where>id = "78"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 81">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "81";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineExclTaxes.xml"/>
+            <where>id = "81"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 82">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "82";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TotalsExcluding.xml"/>
+            <where>id = "82"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 83">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "83";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TotalsIncluding.xml"/>
+            <where>id = "83"</where>
+        </update>
+    </changeSet>            
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 84">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "84";
+            </sqlCheck>
+        </preConditions>        
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Lines.xml"/>
+            <where>id = "84"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 86">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "86";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.GiftReceipt.xml"/>
+            <where>id = "86"</where>
+        </update> 
+    </changeSet>            
+     
+    <changeSet author="Chromis POS" id="update resources Table entry id = 87">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "87";
+            </sqlCheck>
+        </preConditions>                
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.CloseCash.Preview.xml"/>
+            <where>id = "87"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 88">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "88";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.RefundLines.xml"/>
+            <where>id = "88"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 90">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "90";
+            </sqlCheck>
+        </preConditions> 
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.RefundPayments.xml"/>
+            <where>id = "90"</where>
+        </update>     
+    </changeSet>            
+     
+    <changeSet author="Chromis POS" id="update resources Table entry id = 91">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "91";
+            </sqlCheck>
+        </preConditions>   
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.PickupID.xml"/>
+            <where>id = "91"</where>
+        </update> 
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 92">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "92";
+            </sqlCheck>
+        </preConditions>        
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.ColumnHeaders.xml"/>
+            <where>id = "92"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 93">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "93";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.TicketLineExcl.xml"/>
+            <where>id = "93"</where>
+        </update>
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 94">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "94";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.TicketLineInc.xml"/>    
+            <where>id = "94"</where>
+        </update> 
+    </changeSet>            
+      
+    <changeSet author="Chromis POS" id="update resources Table entry id = 95">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "95";
+            </sqlCheck>
+        </preConditions>      
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineDisplayExcl.xml"/>
+            <where>id = "95"</where>
+        </update> 
+    </changeSet>            
+    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 96">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "96";
+            </sqlCheck>
+        </preConditions>     
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineDisplayInc.xml"/>
+            <where>id = "96"</where>
+        </update>   
+    </changeSet>            
+      
+    <changeSet author="Chromis POS" id="update resources Table entry id = 97">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "97";
+            </sqlCheck>
+        </preConditions>     
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Delivery.xml"/>
+            <where>id = "97"</where>
+        </update> 
+    </changeSet>            
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 98">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "98";
+            </sqlCheck>
+        </preConditions>      
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.NormalCategories.xml"/>
+            <where>id = "98"</where>
+        </update>
+    </changeSet>            
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 99">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "99";
+            </sqlCheck>
+        </preConditions>         
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.ParentCategories.xml"/>
+            <where>id = "99"</where>
+        </update>
+    </changeSet>            
+ 
+    <changeSet author="Chromis POS" id="update resources Table entry id = 100">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "100";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Printer.HourlySales.xml"/>
+            <where>id = "100"</where>
+        </update> 
+    </changeSet>            
+     
+    <changeSet author="Chromis POS" id="update resources Table entry id = 101">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "101";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.RefundTotal.xml"/>
+            <where>id = "101"</where>
+        </update>   
+    </changeSet>      
+                    
+    <changeSet author="Chromis POS" id="update resources Table entry id = 102">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "102";
+            </sqlCheck>
+        </preConditions>                                      
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.CustomerTotal.xml"/>
+            <where>id = "102"</where>
+        </update>                 
+    </changeSet>  
+
+    <changeSet author="Chromis POS" id="update resources Table entry id = 103">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "103";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/NewTicket.Buttons.xml"/>  
+            <where>id = "103"</where>
+        </update>  
+    </changeSet>       
+                  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 104">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "104";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/NewMenu.Root.txt"/>
+            <where>id = "104"</where>
+        </update>
+    </changeSet>       
+                                  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 105">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "105";
+            </sqlCheck>
+        </preConditions>            
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/SalesPanel.TicketLines.xml"/>
+            <where>id = "105"</where>
+        </update> 
+    </changeSet>       
+                  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 106 ">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "106";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.ItemRemoved.xml"/>
+            <where>id = "106"</where>
+        </update> 
+    </changeSet>       
+                  
+    <changeSet author="Chromis POS" id="update resources Table entry id = 107">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                select count(*) from resources where id = "107";
+            </sqlCheck>
+        </preConditions>
+        <update tableName="resources">
+            <column name="basecontent" valueBlobFile="../../templates/Display.TicketLines.xml"/>
+            <where>id = "107"</where>
+        </update>                      
+    </changeSet>
+                                                                                                                                    
+</databaseChangeLog>
+

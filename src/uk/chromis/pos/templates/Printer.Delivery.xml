@@ -1,0 +1,50 @@
+#Include elements should not include <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<line></line>
+#if(${deliveryinfo})
+<line><text>------------------------------------------</text></line>
+	<line>
+      		<text align="left" bold="true" length="16">Delivery Date : </text>
+      		<text align="left" bold="true" length="26">${deliveryinfo.printDeliveryDate()}</text>
+	</line>
+	<line>
+      		<text align="left" bold="true" length="16">Delivery name : </text>
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchName()}</text>
+	</line>
+	<line>
+      		<text align="left" bold="true" length="16">      Address : </text>
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchAddressLine1()}</text>
+	</line>
+	<line>  
+		<text align="left" bold="true" length="16">                 </text>    		
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchAddressLine2()}</text>
+	</line>
+	<line>
+		<text align="left" bold="true" length="16">                </text>   
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchAddressLine3()}</text>
+	</line>
+	<line>
+		<text align="left" bold="true" length="16">     Postcode : </text>   
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchPostCode()}</text>
+	</line>
+	<line>
+		<text align="left" bold="true" length="16">    Telephone : </text>   
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchPhone()}</text>
+	</line>
+	<line>
+		<text align="left" bold="true" length="16">     Comments : </text>   
+      		<text align="left" bold="true" length="26">${deliveryinfo.fetchPhone()}</text>
+	</line>
+	<line>
+      		<text align="left" bold="true">${deliveryinfo.fetchComments()}</text>
+	</line>
+<line><text>------------------------------------------</text></line>
+#end 

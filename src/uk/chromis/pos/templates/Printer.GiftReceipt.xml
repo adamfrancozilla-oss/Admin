@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<output>
+
+    <ticket>
+        <image>Printer.Ticket.Logo</image>
+        <line></line>
+
+        <include>Printer.Header</include>    
+
+        <line size="1">
+            <text align="center" bold="true" length="42">Gift Receipt</text>
+        </line>
+
+        <line>
+            <text align="left" length="15">Date:</text>
+            <text>${ticket.printDate()}</text>
+        </line>
+        <line>
+            <text align="left" length="15">Terminal: </text>
+            <text>${ticket.getHostname()}</text>
+        </line>     
+        <line>
+            <text align="left" length="15">Served by:</text>
+            <text>${ticket.printUser()}</text>
+        </line>
+        <line></line>
+        <line>
+            <text align="left" length="42">------------------------------------------</text>
+        </line>
+
+        #foreach ($ticketline in $ticket.getLines())	
+        <line>
+            <text align ="left" length="42">Item Code : ${ticketline.getBarcode()}</text>
+        </line>	
+        <line>
+            #if ($ticketline.isProductCom())	
+            <text align ="left" length="35">${ticketline.printName()}</text>
+            #else
+            <text align ="left" length="35">${ticketline.printName()}</text>
+            #end
+            <text align ="right" length="7">x${ticketline.printMultiply()}</text>
+        </line>	
+        #end
+        <line>
+            <text align="left" length="42">------------------------------------------</text>
+        </line>
+        <line>
+            <text>Items count: </text>
+            <text align ="left" length="14">${ticket.printArticlesCount()}</text>
+        </line>
+
+        <include>Printer.Footer</include>
+        <include>Printer.Barcode</include>
+        #if (${pickupenabled})
+            <include>Printer.PickupID</include>	
+        #end
+
+    </ticket>
+
+
+</output>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.2
+    Copyright 2015-2023 
+
+    http://www.chromis.co.uk
+ -->
+ 
+<output>   
+    <display>
+    #foreach ($paymentline in $ticket.payments)
+            <line>
+              <text align="left" length="10">Tendered:</text>
+              <text align ="right" length="10">${paymentline.printPaid()}</text>
+            </line>
+            <line>
+              <text align="left" length="10">Change:</text>
+              <text align ="right" length="10">${paymentline.printChange()}</text>
+            </line>
+    #end
+    </display>
+</output>

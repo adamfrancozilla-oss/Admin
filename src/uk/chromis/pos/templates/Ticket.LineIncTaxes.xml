@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<line>
+    <column name="label.item" width="235" align="left" value="&lt;html&gt;#if ($ticketline.isProductCom()) &lt;i&gt;*&amp;nbsp;&amp;nbsp;${ticketline.printName()}&lt;/i&gt; #else ${ticketline.printName()} #end 
+     #if ($ticketline.getProperty('linenotes')) &lt;br&gt;*$ticketline.getProperty('linenotes')* #end &lt;br&gt;${ticketline.getProductAttSetInstDesc()}"/>
+    <column name="label.item.price.inc" width="60" align="center" value="${ticketline.getSingleRetailPrice()}"/>
+    <column name="label.quantity" width="50" align="center" value="x${ticketline.printMultiply()}"/>
+    <column name="label.tax.rate" width="40" align="center" value="${ticketline.printTaxRate()}"/>
+    <column name="label.price.including" width="70" align="center" value="${ticketline.printValueExcl()}"/>
+</line>

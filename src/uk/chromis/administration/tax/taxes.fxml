@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import uk.chromis.custom.controls.ExtendedComboBox?>
+
+<AnchorPane fx:id="apAnchor" minHeight="700.0" minWidth="1000.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.tax.TaxController">
+    <children>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" prefHeight="6.0" prefWidth="${apAnchor.width -10}" />
+        <TabPane fx:id="tpDataPane" layoutX="15.0" layoutY="80.0" minHeight="585.0" minWidth="990.0" prefHeight="${apAnchor.height-95}" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="tabPermissionRights" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.taxes">
+                    <content>
+                        <Pane minHeight="585.0" prefHeight="${apAnchor.height-100}" prefWidth="990.0">
+                            <children>
+                                <Label alignment="CENTER_RIGHT" layoutX="333.0" layoutY="40.0" maxHeight="25.0" maxWidth="150.0" minHeight="25.0" minWidth="-Infinity" prefHeight="25.0" prefWidth="100.0" text="%lbl.name" />
+                                <TextField fx:id="txtTaxName" layoutX="450.0" layoutY="40.0" maxHeight="27.0" maxWidth="250.0" minHeight="27.0" minWidth="250.0" prefHeight="27.0" prefWidth="250.0" />
+                                <Label fx:id="lblTaxCategory" alignment="CENTER_RIGHT" layoutX="333.0" layoutY="100.0" maxHeight="25.0" maxWidth="150.0" minHeight="25.0" minWidth="-Infinity" prefHeight="25.0" prefWidth="100.0" text="%lbl.taxCategory" />
+                                <Label fx:id="lblParent" alignment="CENTER_RIGHT" layoutX="333.0" layoutY="130.0" maxHeight="25.0" maxWidth="150.0" minHeight="25.0" minWidth="-Infinity" prefHeight="25.0" prefWidth="100.0" text="%lbl.taxParent" />
+                                <TextField fx:id="txtTaxRate" alignment="CENTER_RIGHT" layoutX="450.0" layoutY="70.0" maxHeight="27.0" maxWidth="250.0" minHeight="27.0" minWidth="54.0" prefHeight="27.0" prefWidth="54.0" />
+                                <Label alignment="CENTER_RIGHT" layoutX="333.0" layoutY="70.0" maxHeight="25.0" maxWidth="150.0" minHeight="25.0" minWidth="-Infinity" prefHeight="25.0" prefWidth="100.0" text="%lbl.taxRate" />
+                                <ExtendedComboBox fx:id="cmbTaxCategory" layoutX="450.0" layoutY="100.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="250.0" />
+                                <ExtendedComboBox fx:id="cmbParent" layoutX="450.0" layoutY="130.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="250.0" />
+                                <Label layoutX="508.0" layoutY="70.0" prefHeight="25.0" text="\%" />
+                                <StackPane layoutX="5.0" layoutY="18.0" prefHeight="229.0" prefWidth="322.0">
+                                    <children>
+                                        <TableView fx:id="categoryTable" prefHeight="229.0" prefWidth="322.0">
+                                            <columns>
+                                                <TableColumn fx:id="category" prefWidth="256.0" resizable="false" text="%tablecol.categoryName" />
+                                                <TableColumn fx:id="categoryInUse" minWidth="9.0" prefWidth="64.0" resizable="false" text="%tablecol.inuse" />
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </StackPane>
+                                <Pane layoutX="5.0" layoutY="250.0" prefHeight="67.0" prefWidth="321.0">
+                                    <children>
+                                        <StackPane prefHeight="68.0" prefWidth="322.0">
+                                            <children>
+                                                <TableView fx:id="parentTable" prefHeight="68.0" prefWidth="322.0">
+                                                    <columns>
+                                                        <TableColumn fx:id="parentTaxes" editable="false" prefWidth="256.0" sortable="false" text="%tablecol.parentTax" />
+                                                        <TableColumn fx:id="parentRates" editable="false" prefWidth="64.0" sortable="false" text="%tablecol.taxRate" />
+                                                    </columns>
+                                                </TableView>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </Pane>
+                                <Pane fx:id="childPane" layoutX="5.0" layoutY="322.0" prefHeight="${apAnchor.height-448}" prefWidth="322.0">
+                                    <children>
+                                        <StackPane fx:id="childSPane" prefHeight="${apAnchor.height-448}" prefWidth="322.0">
+                                            <children>
+                                                <TableView fx:id="childTable" prefHeight="${apAnchor.height-448}" prefWidth="322.0">
+                                                    <columns>
+                                                        <TableColumn fx:id="childTaxes" prefWidth="256.0" text="%tablecol.childrenTaxes" />
+                                                        <TableColumn fx:id="childRates" editable="false" prefWidth="64.0" text="%tablecol.taxRate" />
+                                                    </columns>
+                                                </TableView>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </Pane>
+                                <Pane fx:id="taxPane" layoutX="330.0" layoutY="250.0" prefHeight="400.0" prefWidth="661.0">
+                                    <children>
+                                        <StackPane fx:id="taxSPane" prefHeight="400.0" prefWidth="665.0">
+                                            <children>
+                                                <TableView fx:id="taxTable" prefHeight="400.0" prefWidth="662.0">
+                                                    <columns>
+                                                        <TableColumn fx:id="taxName" prefWidth="224.0" text="%tablecol.taxName" />
+                                                        <TableColumn fx:id="taxRate" minWidth="0.0" prefWidth="61.0" styleClass="center" text="%tablecol.taxRate" />
+                                                        <TableColumn fx:id="taxCategory" minWidth="0.0" prefWidth="176.0" text="%tablecol.taxCategory" />                                        
+                                                        <TableColumn fx:id="isChild" minWidth="0.0" prefWidth="83.0" text="%tablecol.taxChild" />
+                                                        <TableColumn fx:id="taxParent" minWidth="0.0" prefWidth="116.0" text="%tablecol.taxParent" />                                                    
+                                                    </columns>
+                                                </TableView>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </Pane>
+                            </children>                             
+                        </Pane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <Separator layoutX="15.0" layoutY="45.0" prefHeight="6.0" prefWidth="${apAnchor.width}" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="85.0" />         
+    </children>
+</AnchorPane>

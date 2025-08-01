@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="orderreceipt" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isFloatColumnFooter="true" uuid="f57da285-4e20-4ff5-948e-8d8121a20076">
+	<property name="com.jaspersoft.studio.report.description" value=""/>
+	<queryString language="SQL">
+		<![CDATA[select 
+s.orderdate,
+s.ponumber,
+s.name as deliveryname,
+s.addressline1,
+s.addressline2,
+s.addressline3,
+s.postcode,
+s.user,
+s.phone,
+s.shipping,
+ CAST(s.comments AS CHAR(5000) CHARACTER SET utf8) as comments,
+(select uservalue from companydetails where constant ='name') as companyname,
+(select uservalue from companydetails where constant ='addressline1') as companyaddrline1,
+(select uservalue from companydetails where constant ='addressline2') as companyaddrline2,
+(select uservalue from companydetails where constant ='addressline3') as companyaddrline3,
+(select uservalue from companydetails where constant ='postcode') as companypostcode,
+(select uservalue from companydetails where constant ='phonenumber') as companyphone,
+(select suppliername from suppliers where id = s.supplierid) as suppliername,
+(select address1 from suppliers where id = s.supplierid) as supplieraddrline1,
+(select address2 from suppliers where id = s.supplierid) as supplieraddrline2,
+(select city from suppliers where id = s.supplierid) as supplieraddrline3,
+(select postcode from suppliers where id = s.supplierid) as supplierpostcode,
+
+l.qty,
+l.stockcode,
+l.uomdescription,
+l.productname,
+l.packcost,
+l.taxrate,
+s.status
+from supplierorders as s
+join supplierorderlines as l on s.id = l.orderid
+order by lineno]]>
+	</queryString>
+	<field name="receiptdate" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.label" value="orderdate"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="ponumber" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="ponumber"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="deliveryname" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="deliveryname"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="addressline1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="addressline1"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="addressline2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="addressline2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="addressline3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="addressline3"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="postcode" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="postcode"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="user" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="user"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="phone"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="deliverycost" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.label" value="shipping"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="comments" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="comments"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorders"/>
+	</field>
+	<field name="companyname" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="companyname"/>
+	</field>
+	<field name="companyaddrline1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="companyaddrline1"/>
+	</field>
+	<field name="companyaddrline2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="companyaddrline2"/>
+	</field>
+	<field name="companyaddrline3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="companyaddrline3"/>
+	</field>
+	<field name="companypostcode" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="companypostcode"/>
+	</field>
+	<field name="companyphone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="companyphone"/>
+	</field>
+	<field name="suppliername" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="suppliername"/>
+	</field>
+	<field name="supplieraddrline1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="supplieraddrline1"/>
+	</field>
+	<field name="supplieraddrline2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="supplieraddrline2"/>
+	</field>
+	<field name="supplieraddrline3" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="supplieraddrline3"/>
+	</field>
+	<field name="supplierpostcode" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="supplierpostcode"/>
+	</field>
+	<field name="qty" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.label" value="qty"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorderlines"/>
+	</field>
+	<field name="stockcode" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="stockcode"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorderlines"/>
+	</field>
+	<field name="uomdescription" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="uomdescription"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorderlines"/>
+	</field>
+	<field name="productname" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value="productname"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorderlines"/>
+	</field>
+	<field name="receivedcost" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.label" value="packcost"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorderlines"/>
+	</field>
+	<field name="taxrate" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.label" value="taxrate"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="supplierorderlines"/>
+	</field>
+	<field name="status" class="java.lang.String"/>
+	<field name="qtyreceived" class="java.lang.Double"/>
+	<field name="invoiceno" class="java.lang.String"/>
+	<field name="orderdate" class="java.sql.Timestamp"/>
+	<variable name="subTotal" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[new Double( $F{qtyreceived}.doubleValue() * $F{receivedcost}.doubleValue())]]></variableExpression>
+	</variable>
+	<variable name="taxTotals" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[($F{qtyreceived}.doubleValue() * $F{receivedcost}.doubleValue())* ($F{taxrate})]]></variableExpression>
+	</variable>
+	<variable name="orderTotal" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[(new Double( $F{qtyreceived}.doubleValue() * ($F{receivedcost}.doubleValue())) + ($F{qtyreceived}.doubleValue() * $F{receivedcost}.doubleValue())* ($F{taxrate}))]]></variableExpression>
+	</variable>
+	<group name="SubTotals" keepTogether="true" preventOrphanFooter="true">
+		<groupHeader>
+			<band/>
+		</groupHeader>
+		<groupFooter>
+			<band height="62">
+				<property name="com.jaspersoft.studio.layout"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<textField>
+					<reportElement x="489" y="3" width="65" height="17" uuid="2157b0a3-b760-4b93-9cbe-1183796c0eb8">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[String.format("%.2f",$V{subTotal})]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="380" y="0" width="175" height="1" uuid="dbe89c54-3a97-45c9-a7b6-dac1569d9143">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+				</line>
+				<textField>
+					<reportElement x="386" y="3" width="100" height="17" uuid="ae639894-7e4a-4c36-9bc6-ae9c63953cbb">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.subtotal}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="386" y="19" width="100" height="17" uuid="05d4462a-3450-4369-a468-c2e48b902e79">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.tax}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="489" y="19" width="65" height="17" uuid="6862d514-204d-4e9c-af31-bf9daf50f116">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[String.format("%.2f",$V{taxTotals})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="386" y="36" width="100" height="17" uuid="45024b8b-768e-45fe-9e09-ea517cc1d30c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.shipping}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="489" y="36" width="65" height="17" uuid="3f428708-9998-41e1-aa3a-828f8e7763d0">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[String.format("%.2f",$F{deliverycost})]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="380" y="56" width="175" height="1" uuid="ae25d4af-5555-48c7-a972-f5a36a6f81f7">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+				</line>
+			</band>
+			<band height="39">
+				<textField>
+					<reportElement x="384" y="2" width="100" height="17" uuid="507bf484-7a0a-4ce3-9e8c-73e6d127be07">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.total}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="487" y="2" width="65" height="17" uuid="a60c4dfd-9d97-4bf0-a78b-32f773996f3b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[String.format("%.2f", ($V{orderTotal} + $F{deliverycost}))]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="Group1">
+		<groupExpression><![CDATA[$V{subTotal}]]></groupExpression>
+	</group>
+	<background>
+		<band height="104" splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="181" splitType="Stretch">
+			<rectangle>
+				<reportElement x="2" y="92" width="551" height="58" uuid="0426c1af-5aa8-48c4-acd7-4427c41e96d0">
+					<printWhenExpression><![CDATA[$F{comments} != null]]></printWhenExpression>
+				</reportElement>
+			</rectangle>
+			<textField>
+				<reportElement x="459" y="20" width="96" height="17" uuid="43fff48b-ca52-4368-9d69-8e92876188ec">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ponumber}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="351" y="20" width="100" height="17" uuid="d7449e3a-123d-4981-be30-8d6263497d92">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.purchaseOrder}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="365" y="2" width="86" height="17" uuid="8e7a4047-b290-461a-abe9-049c0c8befdd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.orderdate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="459" y="2" width="96" height="17" uuid="612176f1-35a6-4199-a418-e35ebae93567">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{orderdate}]]></textFieldExpression>
+				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="100" height="17" uuid="92905306-3a0e-438a-acb8-d0705c605c64">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{companyname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="17" width="164" height="17" uuid="a084418e-2f9d-49bd-945b-05835724fe36">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{companyaddrline1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="34" width="140" height="17" uuid="b94f727b-8e13-42a6-991c-05bbc544e10a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{companyaddrline2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="51" width="210" height="17" uuid="c563da48-edb9-4725-9c12-56631a338534">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{companyaddrline3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="68" width="202" height="17" uuid="5276f8c1-a220-4b8a-863b-ad0f99e4d82c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{companypostcode}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="180" y="70" width="177" height="106" uuid="78829afc-3812-460b-83c6-26a39a26c2ea"/>
+				<imageExpression><![CDATA[("uk/chromis/administration/suppliers/deliveryrecord.png")]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="6" y="96" width="110" height="17" uuid="07892008-83e5-419e-9218-64e38ef7cd88">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{comments} != null]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$R{label.instructions}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" isBlankWhenNull="true">
+				<reportElement x="23" y="114" width="534" height="28" uuid="5e2d8770-657b-42de-b878-5e4c9eb6cdd2">
+					<printWhenExpression><![CDATA[$F{comments} != null]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textFieldExpression><![CDATA[$F{comments}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="303" y="64" width="148" height="17" uuid="572d7735-dbb5-4d73-8f6f-79e090d64056">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.deliveryid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="459" y="64" width="96" height="17" uuid="11aff98f-1e65-4af0-916d-70402957bef1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invoiceno}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="365" y="45" width="86" height="17" uuid="be58e207-0e6f-4311-af5f-0b8eb6399889">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.receiveddate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="459" y="45" width="96" height="17" uuid="779d02d4-5585-48a2-9721-5dcd447efa21">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{receiptdate}]]></textFieldExpression>
+				<patternExpression><![CDATA["dd/MM/yyyy"]]></patternExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="116" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<rectangle>
+				<reportElement x="300" y="20" width="253" height="89" uuid="84dab101-cb41-4a31-b317-e0e93dc3541e"/>
+			</rectangle>
+			<textField>
+				<reportElement x="307" y="22" width="164" height="16" uuid="c5ac21e4-7a54-48cc-a793-5d61e354a4ac">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{deliveryname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="303" y="0" width="80" height="17" uuid="86ed7674-f7cf-453a-9dd0-608295819776">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$R{label.deliverTo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="307" y="39" width="212" height="16" uuid="9b68de8f-f7d1-4d97-abc6-383f7965f4c8">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{addressline1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="307" y="73" width="212" height="16" uuid="8b727f91-2e83-4894-b9d3-15ccb786cf7b">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{addressline3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="307" y="56" width="212" height="16" uuid="eaf1ea8b-e3c3-4287-aee2-1fa25cd09d16">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{addressline2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="307" y="90" width="212" height="16" uuid="588ee47a-8fb5-4e4d-a78f-e3a4c724e894">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{postcode}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="21" width="259" height="89" uuid="96e11f69-ec54-4309-988b-a00497494f32"/>
+			</rectangle>
+			<textField>
+				<reportElement x="2" y="2" width="110" height="17" uuid="958845e1-b059-4898-9325-596cd601e141">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$R{label.to}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="91" width="212" height="16" uuid="a01e356f-97bb-47ec-92ed-9736af7071b2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{supplierpostcode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="40" width="212" height="16" uuid="ee33cecb-c01c-486f-9c4c-1d5a5b58ab0d">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{supplieraddrline1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="74" width="212" height="16" uuid="5c6b5c82-ba41-4af2-9426-e6a7ebf94ff0">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{supplieraddrline3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="57" width="212" height="16" uuid="b18d9a9b-b7ad-419f-a75d-c6a08a53d8d2">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{supplieraddrline2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="5" y="23" width="164" height="16" uuid="720a1bf5-09f5-4f4c-8f36-4c1cc612a442">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{suppliername}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="21" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="45" height="17" backcolor="#D1EBFF" uuid="5c13584f-03f5-4204-b277-2041012bed93">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.qtydue}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="48" y="0" width="67" height="17" backcolor="#D1EBFF" uuid="cf12446d-ad91-4f6c-9109-ca791d2f3cf2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.stockCode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="210" y="0" width="141" height="17" backcolor="#D1EBFF" uuid="4e84c8e9-0a00-4c87-9c05-039d71dbebe6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.description}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="352" y="0" width="48" height="17" backcolor="#D1EBFF" uuid="eaf5b3e0-cd96-440e-92ed-cf52cb3e8916">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.received}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="500" y="0" width="54" height="17" backcolor="#D1EBFF" uuid="def99bf5-826e-4ee3-89ba-5d55e3f95a82">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.total}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="121" y="0" width="88" height="17" backcolor="#D1EBFF" uuid="45c17dec-6de1-4064-9a7e-e8846bca8ae5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.unitSize}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="453" y="0" width="46" height="17" backcolor="#D1EBFF" uuid="eaad2796-4adb-4196-a05c-2eba3d54b79e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.taxrate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Opaque" x="403" y="0" width="48" height="17" backcolor="#D1EBFF" uuid="b846f4e0-a663-48fc-a4d2-6a9eb4b33c04">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.unitCost}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="211" y="0" width="140" height="17" uuid="8807e8cd-6e87-4966-a223-e1055d0e5303">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{productname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="45" height="17" uuid="f8085c34-7051-4c69-946a-53b16c0905c8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{qty}.intValue()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="48" y="0" width="68" height="17" uuid="baa2c1a7-766c-478b-bf20-568e44e0ea76">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{stockcode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="403" y="0" width="47" height="17" uuid="f8e260ff-f5a8-4ca4-9020-927f25062f35">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%.2f",$F{receivedcost})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="500" y="0" width="53" height="17" uuid="0d55bef5-924b-47cb-b06c-d27d7664ec46">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%.2f",new Double( $F{qtyreceived}.doubleValue() * $F{receivedcost}.doubleValue()))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="122" y="0" width="86" height="17" uuid="67512843-303a-4689-b3d4-83567d148900">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{uomdescription}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="463" y="0" width="30" height="17" uuid="e57786be-cac6-4bd9-85d2-82a4dc1f82c3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($F{taxrate}*100)+"%"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="354" y="0" width="45" height="17" uuid="b2d8cee7-d866-4566-b4cd-f4aaf233d289">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{qtyreceived}.intValue()]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="25">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="60" splitType="Stretch"/>
+	</summary>
+</jasperReport>

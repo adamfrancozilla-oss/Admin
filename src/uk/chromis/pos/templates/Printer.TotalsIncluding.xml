@@ -1,0 +1,30 @@
+#Include elements should not include <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+  
+<line></line>
+<line>
+    <text align ="left" length="16" bold="true">Nett of Tax:</text>
+    <text align ="right" length="26" bold="true">$nett</text>
+</line>
+<line><text align ="left" bold="true" length="16">Taxes:</text></line>
+
+#foreach ($ReceiptTaxes in $tickettaxdetails)
+	   <line>
+            <text align ="left" length="18">   ${ReceiptTaxes.getReceiptTaxName()}</text>
+            <text align ="right" length="12">   ${ReceiptTaxes.printReceiptTaxNett()}</text>
+            <text align ="right" length="12">   ${ReceiptTaxes.printReceiptTax()}</text>
+        </line>
+#end
+
+<line></line>
+<line size="1">
+    <text align ="left" length="16" bold="true">Total </text>
+    <text align ="right" length="26" bold="true">${ticket.printTotal()}</text>
+</line> 
+<line></line>

@@ -1,0 +1,24 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+import java.util.Properties;
+import uk.chromis.format.Formats;
+import uk.chromis.pos.ticket.TicketType;
+import uk.chromis.pos.ticket.TicketLineInfo;
+import uk.chromis.pos.ticket.TicketProductInfo;
+
+    index = sales.getSelectedIndex();
+if (index >= 0) {
+	for (int i= 0; i < ticket.getLinesCount(); i++) {
+        	row = ticket.getLine(i);
+	        double value = -1.0;
+        	row.setMultiply(value);
+
+	ticket.ticketType = TicketType.REFUND;
+       }
+}

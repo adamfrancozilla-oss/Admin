@@ -1,0 +1,53 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+
+
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/sales_taxes");
+
+
+report.setQuery(
+                "select taxcategories.id as taxid, taxcategories.name as taxname, sum(taxlines.amount) as totaltaxes, " +
+                "taxlines.rate, " +
+                "(select sites.name from sites where sites.guid = receipts.siteguid) as site " +
+                "from receipts, taxlines, taxes, taxcategories " + 
+                "where receipts.id = taxlines.receipt and taxlines.taxid = taxes.id and taxes.category = taxcategories.id " +
+                "and ?(QBF_FILTER) " +
+                "group by receipts.siteguid, taxlines.rate, taxcategories.id,  taxcategories.name " +
+                "order by receipts.siteguid, taxcategories.name ");
+
+report.addDateParameter("receipts.datenew");
+report.addDateParameter("receipts.datenew");
+
+report.includeLogo(true);
+
+report;

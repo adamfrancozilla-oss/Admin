@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+<?import uk.chromis.custom.controls.ExtendedComboBox?>
+<?import uk.chromis.custom.toggleswitch.ToggleSwitch?>
+
+<AnchorPane fx:id="apAnchor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="350.0" prefWidth="540.0" style="-fx-border-color: #1133c6; -fx-border-width: 2;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.reporting.ReportConfigController">
+    <children>
+        <Button layoutX="391.0" layoutY="295.0" mnemonicParsing="false" onAction="#save" prefHeight="35.0" prefWidth="120.0" text="Save">
+            <font>
+                <Font name="System Bold" size="16.0" />
+            </font>
+        </Button>
+        <Button layoutX="257.0" layoutY="295.0" mnemonicParsing="false" onAction="#exit" prefHeight="35.0" prefWidth="120.0" text="Cancel">
+            <font>
+                <Font name="Liberation Serif Bold" size="16.0" />
+            </font>
+        </Button>
+        <Label layoutX="18.0" layoutY="10.0" prefHeight="28.0" prefWidth="358.0" text="%lbl.reportconfiguration">
+            <font>
+                <Font name="Liberation Serif Bold" size="24.0" />
+            </font>
+        </Label>
+        <Label layoutX="18.0" layoutY="43.0" prefHeight="20.0" prefWidth="498.0" text="%lbl.reportsettings">
+            <font>
+                <Font name="Liberation Serif" size="16.0" />
+            </font>
+        </Label>
+        <Pane layoutX="17.0" layoutY="70.0" prefHeight="96.0" prefWidth="498.0" style="-fx-border-color: #c1c1c1; -fx-border-width: 1;">
+            <children>
+                <Label layoutX="5.0" layoutY="2.0" prefHeight="17.0" prefWidth="150.0" text="%lbl.negativenumbers">
+                    <font>
+                        <Font name="Liberation Serif" size="16.0" />
+                    </font>
+                </Label>
+                <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="33.0" prefHeight="17.0" prefWidth="168.0" text="%lbl.negativesymbol">
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </Label>
+                <RadioButton fx:id="minus" layoutX="189.0" layoutY="33.0" mnemonicParsing="false" selected="true" text="-1234.10">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="ShowNegs" />
+                    </toggleGroup>
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </RadioButton>
+                <RadioButton fx:id="redMinus" layoutX="318.0" layoutY="33.0" mnemonicParsing="false" text="-1234.10" textFill="RED" toggleGroup="$ShowNegs">
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </RadioButton>
+                <RadioButton fx:id="brackets" layoutX="189.0" layoutY="58.0" mnemonicParsing="false" text="(1234.10)" toggleGroup="$ShowNegs">
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </RadioButton>
+                <RadioButton fx:id="redBrackets" layoutX="318.0" layoutY="58.0" mnemonicParsing="false" text="(1234.10)" textFill="RED" toggleGroup="$ShowNegs">
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </RadioButton>
+            </children>
+        </Pane>
+        <Separator layoutX="15.0" layoutY="39.0" prefHeight="2.0" prefWidth="507.0" />
+        <Pane layoutX="17.0" layoutY="181.0" prefHeight="86.0" prefWidth="498.0" style="-fx-border-color: #c1c1c1; -fx-border-width: 1;">
+            <children>
+                <Label layoutX="5.0" layoutY="2.0" prefHeight="17.0" prefWidth="150.0" text="%lbl.currencySymbols">
+                    <font>
+                        <Font name="Liberation Serif" size="16.0" />
+                    </font>
+                </Label>
+                <Label alignment="CENTER_RIGHT" layoutX="7.0" layoutY="24.0" prefHeight="17.0" prefWidth="176.0" text="%lbl.currentsymbol">
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </Label>
+                <Label fx:id="currencySymbol" layoutX="189.0" layoutY="21.0" prefHeight="20.0" prefWidth="79.0" text="£">
+                    <font>
+                        <Font name="Liberation Serif" size="18.0" />
+                    </font>
+                </Label>
+                <Label alignment="CENTER_RIGHT" layoutX="5.0" layoutY="51.0" prefHeight="17.0" prefWidth="176.0" text="%lbl.changedefault">
+                    <font>
+                        <Font name="Liberation Serif" size="14.0" />
+                    </font>
+                </Label>
+                <ExtendedComboBox fx:id="cmbSymbol" layoutX="229.0" layoutY="45.0" prefHeight="25.0" prefWidth="168.0" /> 
+                <ToggleSwitch fx:id="tswtChange" layoutX="186.0" layoutY="51.0" prefHeight="18.0" prefWidth="34.0" />
+            </children>
+        </Pane>
+    </children>
+</AnchorPane>

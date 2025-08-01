@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.2
+    Copyright 2015-2023 
+
+    http://www.chromis.co.uk
+ -->
+
+<output>
+<!-- DISPLAY ANIMATION OPTIONS -->
+             <display animation="flyer">
+<!--            <display animation="scroll"> -->
+<!--            <display animation="blink"> -->
+<!--            <display animation="curtain"> -->
+<!--            <display animation="none"> -->
+        <line>
+            <text>Chromis POS</text>
+        </line>
+        <line>
+            <text>Point Of Sale</text>
+        </line>
+    </display>
+</output>

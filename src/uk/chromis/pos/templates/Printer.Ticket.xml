@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<output>
+    <display>
+      <line>
+            <text align="left" length="8">Total  :</text><text align="right" length="12">${ticket.printTotal()}</text>
+      </line>
+      <line>
+            <text align="left" length="8">Change :</text><text align ="right" length="12">${ticket.printChange()}</text>
+      </line> 
+     </display>
+
+<ticket>
+	<image>Printer.Ticket.Logo</image>
+	<line></line>
+
+        <include>Printer.Header</include>    
+
+	#if (${ticket.ticketType} == "NORMAL")
+		<line><text align="left" length="15">Receipt:</text><text>${ticket.printId()}</text></line>
+	#end
+
+	#if (${ticket.ticketType} == "REFUND")
+		<line><text align="left" length="15">Refund:</text><text>${ticket.printId()}</text></line>
+		<line><text align="left" length="15">Sales ticket:</text><text>${salesticket}</text></line>		
+	#end
+	
+        <line><text align="left" length="15">Date:</text><text>${ticket.printDate()}</text></line>
+        <line><text align="left" length="15">Terminal: </text><text>${ticket.getHostname()}</text></line>       
+
+	#if ($ticket.getCustomer().getCustomerType() == "account")
+	<line><text align="left" length="15">Customer:</text><text>${ticket.getCustomer().printName()}</text></line>
+            #if ($ticket.getCustomer().getDiscount() > 0.0 )  
+                   <line><text align="left" length="15">Discount:</text><text>${ticket.getCustomer().printDiscount()}</text></line>  
+      	    #end  
+		<line><text align="left" length="15">Account #:</text><text>${ticket.getCustomer().printTaxid()}</text></line>
+		<line><text align="left" length="15">Current Debt:</text><text>${ticket.getCustomer().printCurDebt()}</text></line>
+	#end
+
+	#if (${tickettext.place} != ${place})
+		<line><text align="left" length="15">Table:</text><text>${place}</text></line>
+	#end
+
+        <include>Printer.ColumnHeaders</include>
+
+
+#foreach ($ticketline in $ticket.getLines())
+	
+	
+        <include>Printer.Lines</include>
+
+
+	#if ($ticketline.productAttSetInstId)
+		<line><text align ="left" length="42">${ticketline.productAttSetInstDesc}</text></line>
+	#end
+
+        #if (${ticketline.getProperty("linenotes")})  
+		<line><text align ="left" length="42">  -> ${ticketline.getProperty("linenotes")}</text></line>
+	#end
+
+        #if (${ticketline.getProperty("cardnotes")})  
+		<line><text align ="left" length="42">  -> ${ticketline.getProperty("cardnotes")}</text></line>
+	#end
+
+
+     #if (${ticketline.getProperty("cardbalance")})  
+		<line><text align ="left" length="42">  -> New Card Balance : ${ticketline.getProperty("cardbalance")}</text></line>
+	#end
+	
+#end
+	<line><text align="left" length="42">------------------------------------------</text></line>
+	<line><text>Items count: </text><text align ="left" length="14">${ticket.printArticlesCount()}</text></line>
+	
+	
+	#if (${taxincluded})
+		<include>Printer.TotalsIncluding</include>
+	#else
+		<include>Printer.TotalsExcluding</include>
+	#end
+			
+	<include>Printer.Payments</include>
+
+
+#foreach ($couponline in $ticket.getCouponLines())
+	<line>
+            <text align ="left" length="42">${couponline}</text>
+     </line>
+#end
+
+#if ($loyalty)
+	<line></line>
+	<line><text align="left" length="15">Loyalty Card   </text>
+	<text align ="right" length="27">${ticket.getECardNumber()}</text></line>
+	
+	<line><text align="left" length="32">Previous points balance         </text>
+	<text align ="right" length="10">${ticket.getECardBalance()}</text></line>
+	
+	<line><text align="left" length="32">Points earned this purchase     </text>
+	<text align ="right" length="10">${ticket.getEarnPoints()}</text></line>
+
+	#if ($ticket.getBurnPoints() != 0)
+		<line><text align="left" length="32">Points redeemed this purchase </text> 
+		<text align ="right" length="10">-${ticket.getBurnPoints()}</text></line>	
+	#end
+
+
+	
+	<line></line>
+#end
+
+#foreach ($paymentline in $ticket.payments)
+	#if ($paymentline.name == "giftcard")
+            <line></line>
+            <line><text align="left" length="28">Card Number ${paymentline.getECardNumber()} </text></line>
+            <line><text align ="left" length="34">New Card Balance   </text><text align ="right" length="8">${paymentline.printECardBalance()}</text></line>
+	#end
+#end
+
+
+#if ($ticket.getTicketDiscount() != 0.0)
+	<line></line>
+	<line><text align="left"  bold="true" length="32">You received a discount of </text>
+	<text align ="right" length="10">${ticket.printTicketDiscount()}</text></line>
+		
+#end
+
+        <include>Printer.Footer</include>
+        <include>Printer.Barcode</include>
+	#if (${pickupenabled})
+		<include>Printer.PickupID</include>	
+	#end
+
+
+	<include>Printer.Delivery</include>
+
+
+</ticket>
+
+<opendrawer/>
+
+
+</output>

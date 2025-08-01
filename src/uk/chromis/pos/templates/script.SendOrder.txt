@@ -1,0 +1,58 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+import uk.chromis.commons.dialogs.JAlertPane;
+import java.awt.*;
+import uk.chromis.pos.forms.AppLocal;
+
+boolean kitchen = false;
+boolean display = false;
+
+if ( ! ticket.getTicketType().toString().equals("REFUND") ) { 
+for(int i= 0; i < ticket.getLinesCount(); i++){
+	line = ticket.getLine(i);
+
+	if (line.isProductKitchen()  && (line.getProperty("sendstatus") == null)){
+		line.setProperty("sendstatus", "No");
+	}
+	if(line.isProductKitchen() && (line.getProperty("sendstatus").equals("No"))){
+		kitchen = true;
+	}	
+	if (line.isProductDisplay()  && (line.getProperty("sendstatus") == null)){
+		line.setProperty("sendstatus", "No");
+	}	
+	if(line.isProductDisplay() && (line.getProperty("sendstatus").equals("No"))){
+		display = true;
+	}
+}
+if (kitchen) {
+	sales.printTicket("Printer.TicketKitchen");	
+}
+
+if (display) {
+	sales.kitchenOrderScreen();	
+}
+
+if (kitchen || display){
+	JAlertPane.messageBox(JAlertPane.INFORMATION, AppLocal.getIntString("message.sentRemoteDevice"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);
+} else {
+	JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.nothingToSend"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);
+}
+
+for(int i = ticket.getLinesCount()-1; i>= 0 ; i--){
+	line = ticket.getLine(i);
+	if((line.isProductKitchen() || line.isProductDisplay()) && (line.getProperty("sendstatus").equals("No"))){
+		line.setProperty("sendstatus", "OK");
+	}
+}
+
+	sales.doRefresh();
+
+}
+
+  

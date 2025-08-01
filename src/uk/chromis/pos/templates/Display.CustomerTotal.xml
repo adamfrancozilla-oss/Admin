@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.2
+    Copyright 2015-2023 
+
+    http://www.chromis.co.uk
+ -->
+ 
+<output>   
+    <display>
+        <line>
+            <text align="left" length="10">Total Paid:</text>
+            <text align="right" length="10">${ticket.printTotalPaid()}</text>
+        </line>
+        <line>
+            <text align="left" length="10">Change:</text>
+            <text align ="right" length="10">${ticket.printChange()}</text>
+        </line>
+    </display>
+</output>

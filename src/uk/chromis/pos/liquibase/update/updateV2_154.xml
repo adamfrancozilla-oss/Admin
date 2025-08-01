@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+
+
+    
+    <changeSet author="Chromis POS" id="Schema Start Marker 1.5.4" />    
+  
+    <changeSet author="Chromis POS" id="add new system property PRODUCTBUTTONTYPE v1.5.4" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'PRODUCTBUTTONTYPE';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="PRODUCTBUTTONTYPE"/> 
+            <column name="defaultvalue" value="1"/>   
+            <column name="uservalue" value="1"/>                 
+        </insert>    
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="add new system property CATEGORYBUTTONTYPE v1.5.4" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'CATEGORYBUTTONTYPE';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="CATEGORYBUTTONTYPE"/> 
+            <column name="defaultvalue" value="1"/>   
+            <column name="uservalue" value="1"/>                 
+        </insert>    
+    </changeSet>
+    <changeSet author="Chromis POS" id="add new system property LOTTOPAYOUT v1.5.4" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'LOTTOPAYOUT';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="LOTTOPAYOUT"/> 
+            <column name="defaultvalue" value="0"/>   
+            <column name="uservalue" value="0"/>                 
+        </insert>     
+    </changeSet>
+
+    
+    <changeSet author="Chromis POS" id="add new system property CATEGORYTEXTCOLOUR v1.5.4" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'CATEGORYTEXTCOLOUR';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="CATEGORYTEXTCOLOUR"/> 
+            <column name="defaultvalue" value="#000000"/>   
+            <column name="uservalue" value="#000000"/>                 
+        </insert>    
+    </changeSet>    
+    
+    <changeSet author="Chromis POS" id="add new system property NEWPANELLEFT v1.5.4" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'NEWPANELLEFT';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="NEWPANELLEFT"/> 
+            <column name="defaultvalue" value="1"/>   
+            <column name="uservalue" value="1"/>                 
+        </insert>    
+    </changeSet>
+        
+    <changeSet author="Chromis POS" id="add sex to users table v1.5.4">      
+        <addColumn tableName="people">
+            <column name="ismale" afterColumn="role" type="${boolean.type}" defaultValueBoolean="true"/> 
+        </addColumn>                    
+    </changeSet>       
+    
+    <changeSet author="Chromis POS" id="Change taxlines base to 10,3 ">
+        <modifyDataType
+            columnName="base"
+            newDataType="numeric(10,3)"
+            tableName="taxlines"/>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="Change taxlines amount to 10,3 ">
+        <modifyDataType
+            columnName="amount"
+            newDataType="numeric(10,3)"
+            tableName="taxlines"/>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="Schema End Marker 1.5.4" />
+     
+    
+</databaseChangeLog>
+

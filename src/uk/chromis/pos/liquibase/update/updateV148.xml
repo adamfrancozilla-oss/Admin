@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+
+
+    <changeSet author="Chromis POS" id="add new resource 98 1.4.8">       
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='98';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="resources">
+            <column name="id" value="98"/>          
+            <column name="name" value="Printer.NormalCategoriess"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="content" valueBlobFile="../../templates/Printer.NormalCategories.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.NormalCategories.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.NormalCategories.xml"/>
+        </insert>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new resource 99 1.4.8"> 
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='99';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="resources">
+            <column name="id" value="99"/>          
+            <column name="name" value="Printer.ParentCategories"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Printer.ParentCategories.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.ParentCategories.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.ParentCategories.xml"/>
+        </insert>
+    </changeSet> 
+
+
+    <changeSet author="Chromis POS" id="add new resource 100 1.4.8"> 
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='100';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="resources">
+            <column name="id" value="100"/>          
+            <column name="name" value="Printer.HourlySales"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Printer.HourlySales.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.HourlySales.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.HourlySales.xml"/>
+        </insert>
+    </changeSet>   
+   
+    <changeSet author="Chromis POS" id="add firstname and surname column to people  1.4.8">      
+        <addColumn tableName="people">
+            <column name="firstname" afterColumn="name"  type="varchar(100)"/>
+        </addColumn>             
+        <addColumn tableName="people">
+            <column name="surname" afterColumn="firstname"  type="varchar(100)"/>
+        </addColumn>         
+    </changeSet>
+    
+    
+    <changeSet author="Chromis POS" id="change appuser to id if name is used  1.4.8">      
+        <sql>
+            drop trigger if exists update_stockdiary;
+            update stockdiary set appuser = (select id from people where name =  stockdiary.appuser) where appuser in (select name from people); 
+            update people set firstname = left(name,locate(' ',name) - 1) where firstname is null;  
+            update people set firstname = name where firstname ='';       
+        </sql>    
+        <customChange class="uk.chromis.pos.liquibase.triggers.UpdatePreventionTriggers" />    
+    </changeSet>
+    
+   
+    <changeSet author="Chromis POS" id="increase numeric values for customer debt  1.4.8">      
+        <modifyDataType tableName="customers" columnName="maxdebt" newDataType="numeric (15,3)"/>  
+        <modifyDataType tableName="customers" columnName="curdebt" newDataType="numeric (15,3)"/>  
+    </changeSet>
+    
+    
+    <changeSet author="Chromis POS" id="fix vprice mapping 1.48" >
+        <sql>update importmappings set columnindex = 18 where targettable = 'products' and target ='isvprice'</sql>
+    </changeSet> 
+    
+    
+    <changeSet author="Chromis POS" id="update importmappings 1.48" >
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="importmappings" columnName="fielddetails" />
+            </not>
+        </preConditions>
+        <addColumn tableName="importmappings" >  
+            <column 
+                name="fielddetails"  
+                type="varchar(50)" >   
+                <constraints nullable="false"/>                      
+            </column>  
+            <column 
+                name="fielddefault"  
+                type="varchar(50)" >   
+                                   
+            </column>  
+        </addColumn>  
+         
+        <sql> update importmappings set fielddetails = 'details.location' where targettable = 'products' and target = 'location'  </sql>                                          
+        <sql> update importmappings set fielddetails = 'details.reference' where targettable = 'products' and target = 'reference'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.code' where targettable = 'products' and target = 'code'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.name' where targettable = 'products' and target = 'name'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.pricebuy', fielddefault = '0.00' where targettable = 'products' and target = 'pricebuy'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.pricesell', fielddefault = '0.00' where targettable = 'products' and target = 'pricesell'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.pricesellinc', fielddefault = '0.00' where targettable = 'products' and target = 'pricesellinc'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.category' where targettable = 'products' and target = 'category'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.taxcat' where targettable = 'products' and target = 'taxcat'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.iscom', fielddefault = 'false' where targettable = 'products' and target = 'iscom'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.isservice', fielddefault = 'false' where targettable = 'products' and target = 'isservice'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.display' where targettable = 'products' and target = 'display'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.isvprice', fielddefault = 'false' where targettable = 'products' and target = 'isvprice'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.warranty', fielddefault = 'false' where targettable = 'products' and target = 'warranty'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.iscatalog', fielddefault = 'true' where targettable = 'products' and target = 'iscatalog'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.managestock', fielddefault = 'true' where targettable = 'products' and target = 'managestock'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.agerestricted' where targettable = 'products' and target = 'agerestricted'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.isingredient', fielddefault = 'false' where targettable = 'products' and target = 'isingredient'  </sql> 
+        <sql> update importmappings set fielddetails = 'details.alias' where targettable = 'products' and target = 'alias'  </sql>
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="change age restriction to integer 1.48" >
+        <sql>update importmappings set datatype = 'Integer', fielddefault = '-1' where targettable = 'products' and target ='agerestricted'</sql>
+    </changeSet> 
+    
+    <!--
+    New tax coding ready for release
+    
+    <changeSet author="Chromis POS" id="new tax table ready for future use 1.4.8" >      
+        <createTable tableName="tax" > 
+            <column name="id" type="varchar(40)">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar(100)" />             
+            <column name="rate" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column> 
+            <column name="isfixed" type="${boolean.type}" defaultValueBoolean="false"/> 
+            <column name="active" type="${boolean.type}" defaultValueBoolean="true"/>  
+            <column name="systemobject" type="${boolean.type}" defaultValueBoolean="false"/>  
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>         
+        </createTable>
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet> 
+    
+    <changeSet author="Chromis POS" id="add siteguid to tax 1.4.8"  >                                 
+        <customChange class="uk.chromis.pos.liquibase.update.SingleSiteGUIDTable">
+            <param name="sqlQuery" value="alter table tax add column siteguid varchar(50) not null default"/>
+        </customChange>                                        
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="new producttax table ready for future use 1.4.8" >      
+        <createTable tableName="producttax" > 
+            <column name="productid" type="varchar(40)"/>            
+            <column name="taxid" type="varchar(40)" />  
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>       
+        </createTable>
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="add siteguid to producttax 1.4.8"  >                                 
+        <customChange class="uk.chromis.pos.liquibase.update.SingleSiteGUIDTable">
+            <param name="sqlQuery" value="alter table producttax add column siteguid varchar(50) not null default"/>
+        </customChange>                                        
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id="populate new tax tables 1.4.8" >      
+        <sql>insert into tax (id, name, rate, systemobject) 
+
+            select 
+            id,
+            name,
+            rate,
+            systemobject	
+            from taxes
+            where id not in (select parentid from taxes where parentid is not null);
+
+            insert into producttax (productid, taxid)
+            with  cte_tax as(
+            select 
+            c.name as category,
+            c.id,
+            t.name as taxname,
+            t.rate as rate,
+            t.id as taxid
+            from taxes as t
+            join taxcategories as c on c.id=t.category
+            where t.id  not in (select parentid from taxes where parentid is not null)
+
+            union all
+
+            select
+            c.name as category,
+            c.id,
+            tp.name as taxname,
+            tp.rate as rate,
+            tp.id as taxid
+
+            from taxes as t
+            join taxes as tp on tp.parentid = t.id
+            join taxcategories as c on c.id=t.category
+            ),
+            cte_products as (
+            select 
+            p.id as productid,
+            tc.taxid
+            from products as p
+            join cte_tax as tc on tc.id = p.taxcat
+            )
+
+            select  productid, taxid  from cte_products;
+        </sql>
+    </changeSet> 
+
+
+    <changeSet author="Chromis POS" id="new table changes 1.4.8" >      
+        <sql>
+            alter table linetaxrates drop basename;
+            alter table linetaxrates drop haschildren;
+            alter table taxlines drop primary key;
+            alter table taxlines drop id;
+            alter table taxlines add primary key(sequenceid,siteguid);
+            drop table taxcustcategories;
+            drop table if exists stockchanges;
+            drop table if exists stockadjust;
+        </sql>
+    </changeSet>
+    -->
+</databaseChangeLog>
+

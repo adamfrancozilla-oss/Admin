@@ -1,0 +1,8 @@
+<line>
+    <column name="label.item" width="270" align="left" value="&lt;html&gt;#if ($ticketline.isProductCom()) &lt;i&gt;*&amp;nbsp;&amp;nbsp;${ticketline.printName()}&lt;/i&gt; #else ${ticketline.printName()} #end 
+     #if ($ticketline.getProperty('linenotes')) &lt;br&gt;*$ticketline.getProperty('linenotes')* #end &lt;br&gt;${ticketline.getProductAttSetInstDesc()}"/>
+
+    <column name="label.quantity" width="50" align="center" value="x${ticketline.printMultiply()}"/>
+    <column name="label.each" width="75" align="right" value="${ticketline.getDecimalSingleRetailPrice()}"/>
+    <column name="label.total" width="95" align="right" value="${ticketline.printDecimalValueExcl()}"/>
+</line>

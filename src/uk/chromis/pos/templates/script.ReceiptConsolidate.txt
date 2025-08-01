@@ -1,0 +1,51 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+import uk.chromis.format.Formats;
+import uk.chromis.pos.ticket.TicketLineInfo;
+import uk.chromis.pos.ticket.TicketInfo;
+import uk.chromis.pos.ticket.TicketProductInfo; 
+import java.util.Properties;
+
+int numlines = ticket.getLinesCount(); 
+
+for (int i = 0 ; i < numlines ; i++) {  
+ 	current_ticketline = ticket.getLine(i);
+	current_unit  = current_ticketline.getMultiply();
+	if ( current_unit != 0){
+		for (int j = i + 1 ; j < numlines ; j++) {
+			if ( ticket.getLine(j).getProductID() != null) {
+				loop_ticketline = ticket.getLine(j);
+				loop_unit  = loop_ticketline.getMultiply();  
+ 				String current_productid = current_ticketline.getProductID();
+				String loop_productid    = loop_ticketline.getProductID();
+   				String loop_attr = loop_ticketline.getProductAttSetInstDesc();
+				String current_attr = current_ticketline.getProductAttSetInstDesc();
+
+				if ( loop_productid.equals(current_productid) && (loop_ticketline.getPrice() == current_ticketline.getPrice()) && (loop_unit != 0) && (loop_attr.equals(current_attr))){
+					current_unit = current_unit + loop_unit;
+					loop_ticketline.setMultiply(0);	
+				}
+			}	
+		}
+	current_ticketline.setMultiply(current_unit);
+	}	
+ }
+
+
+// now remove the ticket lines where the unit = 0
+// start deleteing in reverse order
+
+for (int i = numlines - 1 ; i > 0 ; i--) { 
+	loop_ticketline = ticket.getLine(i);
+	loop_unit  = loop_ticketline.getMultiply();
+	if (loop_unit == 0){
+		ticket.removeLine(i);
+		
+	}
+} 

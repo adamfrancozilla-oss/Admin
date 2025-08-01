@@ -1,0 +1,92 @@
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+#foreach ($paymentline in $ticket.payments)
+
+	#if ($paymentline.name == "cash")
+		<line><text bold="true" align="left" length="22">Cash</text>
+		<text align ="right" length="20">${paymentline.printPaid()}</text></line>
+	#end
+          	
+	#if ($paymentline.name == "cashrefund")
+            <line><text bold="true" align="left" length="22">Refund</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+	
+        #if ($paymentline.name == "magcard")
+            <line><text bold="true" align="left" length="22">Card Payment</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+        #end
+
+	#if ($paymentline.name == "magcardrefund")
+            <line><text bold="true" align="left" length="22">Card Refund</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>                          
+	#end
+
+	#if ($paymentline.name == "cheque")
+		
+            <line><text bold="true" align="left" length="22">Cheque</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+
+	#if ($paymentline.name == "chequerefund")
+            <line><text bold="true" align="left" length="22">Cheque Refund</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+
+	#if ($paymentline.name == "paperin")
+            <line><text bold="true" align="left" length="22">Note</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+
+        #if ($paymentline.name == "customin")
+            <line><text bold="true" align="left" length="22">Custom payment</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>    
+        #end
+
+	#if ($paymentline.name == "paperout")
+            <line><text bold="true" align="left" length="22">Note Refund</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+
+	#if ($paymentline.name == "customout")
+            <line><text bold="true" align="left" length="22">Custom Refund</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+
+	#if ($paymentline.name == "free")
+            <line><text bold="true" align="left" length="22">Free</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+	
+	#if ($paymentline.name == "debt")
+            <line><text bold="true" align="left" length="22">On Account</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+	
+	#if ($paymentline.name == "bank")
+            <line><text bold="true" align="left" length="22">Bank</text>
+            <text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+	
+	#if ($paymentline.name == "loyalty")
+            <line><text bold="true" align="left" length="32">Loyalty Vouchers</text></line>
+            <line><text align="left" length="22">Redeemed :</text><text align ="right" length="20">${paymentline.printTotal()}</text></line>
+	#end
+
+	#if ($paymentline.name == "giftcard")
+            <line><text bold="true">Giftcard Payment</text></line>
+            <line><text align="left" length="28">Card Number ${paymentline.getECardNumber()} </text><text align ="right" length="14">${paymentline.printTotal()}</text></line>
+            <line><text align ="left" length="34">New Card Balance   </text><text align ="right" length="8">${paymentline.printECardBalance()}</text></line>
+	#end
+
+#end
+	<line><text bold="true" align="left" length="42">------------------------------------------</text></line>
+        <line><text bold="true" align="left" length="22">Tendered:</text><text align ="right" length="20">${ticket.printTotalTendered()}</text></line>
+	<line><text bold="true" align="left" length="22">Change:</text><text align ="right" length="20">${ticket.printChange()}</text></line>
+

@@ -1,0 +1,57 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/waiterkitchenSales");
+
+report.setQuery("select " 
+               + "id, " 
+               + "ticketid, "
+               + "Date(transactiondate) as transdate, "
+               + "waiter, " 
+               + "sum(units) as units, " 
+               + "sum(soldinc) as soldinc, " 
+               + "sum(soldexcl) as soldexcl, "
+               + "sum(case when kitchensent = true then 0 else soldinc end) AS soldincnotsent, "
+               + "sum(case when kitchensent = true then 0 else soldexcl end) AS soldexclnotsent, "
+               + "sum(case when kitchensent = true then units else 0 end) as kitchensent "
+               + "from " 
+               + "waiterreport " 
+               + "where ?(QBF_FILTER) "  
+               + "group by transdate, ticketid "
+               + "order by transdate, ticketid   "
+);
+
+report.addDateParameter("transactiondate");
+report.addDateParameter("transactiondate");
+
+report.includeLogo(true);
+
+report;
+

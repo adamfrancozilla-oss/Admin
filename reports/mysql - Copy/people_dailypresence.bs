@@ -1,0 +1,68 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/people_dailypresence");
+
+report.setQuery("with cte_sessions  as ("
+                + "select "
+                + "p.name as employee, "
+                + "'shift' as type, "
+                + "date(s.startshift) as date, "
+                + "s.startshift - interval extract(second from s.startshift) second as starttime, " 
+                + "s.endshift - interval extract(second from s.endshift) second as endtime, "
+                + "timestampdiff(second, s.startshift - interval extract(second from s.startshift) second, s.endshift - interval extract(second from s.endshift) second)  as shifttotal, "                
+                + "0 as breaktotal "
+                + "from people as p "
+                + "join shifts as s on s.pplid = p.id "
+                + "union "
+                + "select "
+                + "p.name as employee, " 
+                + "'break' as type, "
+                + "date(s.startshift) as date, "
+                + "sb.starttime - interval extract(second from sb.starttime) second as starttime, "
+                + "sb.endtime - interval extract(second from sb.endtime) second as endtime, "
+                + "0 as shifttotal, "
+                + "timestampdiff(second, sb.starttime - interval extract(second from sb.starttime) second , sb.endtime - interval extract(second from sb.endtime) second) as breaktotal "
+                + "from people as p "
+                + "join shifts as s on s.pplid = p.id "
+                + "join shift_breaks as sb on sb.shiftid = s.id)  "
+                + "select * from cte_sessions "
+                + "where ?(QBF_FILTER) " 
+                + "order by  employee, starttime" );
+
+report.addDateParameter("starttime");
+report.addDateParameter("endtime");
+
+
+report.addSearchField("employee");
+
+report.includeLogo(true);
+
+report;

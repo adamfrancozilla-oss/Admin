@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<output>
+
+<ticket>
+	<image>Printer.Ticket.Logo</image>
+	<line></line>
+
+        <include>Printer.Header</include>   
+
+	   <line size="1"><text align="center" length="42" bold="true">Layaway Receipt</text></line>
+	   <line><text align="center" length="42">Please present this receipt when</text></line>
+ 	   <line><text align="center" length="42">collecting your order</text></line>
+ 	   <line></line>
+ 	   <line></line>
+	
+        <line><text align="left" length="15">Date:</text><text>${ticket.printDate()}</text></line>
+        <line><text align="left" length="15">Terminal: </text><text>${ticket.getHostname()}</text></line>                
+
+	#if ($ticket.getCustomer())
+		<line><text align="left" length="15">Customer:</text><text>${ticket.getCustomer().printName()}</text></line>
+		<line><text align="left" length="15">Account #:</text><text>${ticket.getCustomer().printTaxid()}</text></line>
+		<line><text align="left" length="15">Current Debt:</text><text>${ticket.getCustomer().printCurDebt()}</text></line>
+	#end
+
+	#if (${tickettext.place} != ${place})
+		<line><text align="left" length="15">Table:</text><text>${place}</text></line>
+	#end
+        
+		<line><text align="left" length="15">Served by:</text><text>${ticket.printUser()}</text></line>
+		<line></line>
+		<line><text align ="left" length="17">Item</text><text align ="right" length="8">Price</text><text align ="right" length="7">Qty</text><text align ="right" length="10">Value</text></line>
+		<line><text align="left" length="42">------------------------------------------</text></line>
+                
+#foreach ($ticketline in $ticket.getLines())
+	<line>
+	
+	#if ($ticketline.isProductCom())
+		<text align ="left" length="17">*${ticketline.printName()}</text>
+	#else
+		<text align ="left" length="17">${ticketline.printName()}</text>
+	#end
+		<text align ="right" length="8">${ticketline.printPriceTax()}</text>
+		<text align ="right" length="7">x${ticketline.printMultiply()}</text>
+		<text align ="right" length="10">${ticketline.printValue()}</text>
+	</line>
+
+	#if ($ticketline.productAttSetInstId)
+		<line><text align ="left" length="42">${ticketline.productAttSetInstDesc}</text></line>
+	#end
+        
+        #if (${ticketline.getProperty("cardnotes")})  
+		<line><text align ="left" length="42">${ticketline.getProperty("cardnotes")}</text></line>
+	#end
+        
+ #end
+	<line><text align="left" length="42">------------------------------------------</text></line>
+	<line><text>Items count: </text><text align ="left" length="14">${ticket.printArticlesCount()}</text></line>
+	<line></line>
+	<line size="1"><text align ="left" length="16" bold="true">Total Due</text><text align ="right" length="26" bold="true">${ticket.printTotal()}</text></line>
+
+
+	<line></line>
+	<line><text align ="left" bold="true" length="16">Nett of Tax:</text><text align ="right" length="26">${ticket.printSubTotal()}</text></line>
+	<line><text align ="left" length="16">Taxes:</text><text align ="right" length="26">${ticket.printTax()}</text></line>
+	<line></line>
+
+        <include>Printer.Footer</include>
+        <include>Printer.Barcode</include>
+	#if (${pickupenabled})
+		<include>Printer.PickupID</include>	
+	#end
+        
+</ticket>
+
+</output>

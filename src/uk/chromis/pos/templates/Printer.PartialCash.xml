@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<output>
+    <ticket>
+        <image>Printer.Ticket.Logo</image>
+        <line></line>
+        <line></line>
+        <line size="1"><text align="center" length="42" bold="true">Partial Cash Report</text></line>
+        <line></line>
+
+<!-- START OF SEQUENCE DETAIL -->
+        <line><text length="18" bold="true">Terminal:</text><text>${payments.printHost()}</text></line>    
+        <line><text length="18" bold="true">Sequence:</text><text>${payments.printSequence()}</text></line> 
+        <line><text length="18" bold="true">Start Date:</text><text>${payments.printDateStart()}</text></line>  
+        <line></line> 
+<!-- END OF SEQUENCE DETAIL -->
+
+
+<!-- START OF SALES -->
+        <line></line>
+        <line size="1"><text align="center" length="42" bold="true">Sales</text></line>
+        <line>
+            <text align ="left" length="16" bold="true">Name</text>
+            <text align ="right" length="6" bold="true">Sold</text>
+            <text align ="right" length="10" bold="true">Net</text>
+            <text align ="right" length="10" bold="true">Total</text>
+        </line>
+        <line><text>------------------------------------------</text></line>
+            #foreach ($line in $payments.getProductSalesLines())
+                <line>
+                    <text align ="left" length="16">${line.printProductName()}</text>
+                    <text align ="right" length="6">${line.printProductUnits()}</text>
+                    <text align ="right" length="10">${line.printProductPriceNet()}</text>
+                    <text align ="right" length="10">${line.printProductSubValue()}</text>
+                </line>
+            #end
+        <line><text>------------------------------------------</text></line>
+        <line>
+                    <text align ="left" length="16" bold="true">Total</text>
+                    <text align ="right" length="6" bold="true">${payments.printProductSalesTotalUnits()}</text>
+                    <text align ="right" length="10" bold="true">${payments.printSalesBase()}</text>
+                    <text align ="right" length="10" bold="true">${payments.printProductSalesTotal()}</text>
+        </line>
+        <line></line>
+        <line></line>
+<!-- END OF SALES SUMMARY -->
+
+
+<!-- START OF GIFT CARDS -->
+    #if ($payments.getGiftCardSalesLines().size() > 0)  
+            <line></line>
+            <line size="1">
+                    <text align="center" length="42" bold="true">Gift Cards</text>
+            </line>
+            <line>
+                    <text align ="left" length="16" bold="true">Name</text>
+                    <text align ="right" length="6" bold="true">Sold</text>
+                    <text align ="right" length="10" bold="true">Value</text>
+                    <text align ="right" length="10" bold="true">Total</text>
+            </line>
+            <line>
+                    <text>------------------------------------------</text>
+            </line>
+        #foreach ($line in $payments.getGiftCardSalesLines())
+        <line>
+            <text align ="left" length="16">${line.printProductName()}</text>
+            <text align ="right" length="6">${line.printProductUnits()}</text>
+            <text align ="right" length="10">${line.printProductPriceNet()}</text>
+            <text align ="right" length="10">${line.printProductSubValue()}</text>
+        </line>
+        #end
+        <line>
+            <text>------------------------------------------</text>
+        </line>
+        <line>
+            <text align ="left" length="16" bold="true">Total</text>
+            <text align ="right" length="6" bold="true">${payments.printGiftCardSalesTotalUnits()}</text>
+            <text align ="right" length="20" bold="true">${payments.printGiftCardSalesTotal()}</text>
+        </line>
+        <line></line>
+        <line></line>
+    #end
+<!-- END OF GIFT CARDS SUMMARY -->
+
+<include>Printer.NormalCategories</include>
+
+<!-- START OF NO SALES -->
+    #if ($payments.getRemovedProductLines().size() > 0) -->
+        <line size="1">
+            <text align="center" length="42" bold="true">Lines Removed</text>
+        </line>
+        <line>
+            <text align ="left" length="18" bold="true">User</text>
+            <text align ="left" length="18" bold="true">Product</text>
+            <text align ="right" length="6" bold="true">Total</text>
+        </line>
+        <line>
+            <text>------------------------------------------</text>
+        </line>
+        #foreach ($line in $payments.getRemovedProductLines())
+        <line>
+            <text align ="left" length="18">${line.printWorkerName()}</text>
+            <text align ="left" length="18">${line.printProductName()}</text>
+            <text align ="right" length="6">${line.printTotalUnits()}</text>
+        </line>
+        #end
+        <line>
+            <text>------------------------------------------</text>
+        </line>
+        <line></line>
+        <line></line>
+    #end
+<!-- END OF NO SALES -->
+
+
+<!-- START OF TAXES ANALYSIS -->
+        <line size="1"><text align="center" length="42" bold="true">Taxes</text></line>
+        <line>
+            <text align ="left" length="16" bold="true">Name</text>
+            <text align ="center" length="8" bold="true">Rate</text>
+            <text align ="right" length="8" bold="true">Net</text>  
+            <text align ="right" length="8" bold="true">Taxes</text>
+        </line>
+        <line><text>------------------------------------------</text></line>
+            #foreach ($line in $payments.getSaleLines())
+                <line>
+                    <text align ="left" length="16">${line.printTaxName()}</text>
+                <text align ="center" length="8">${line.printTaxRate()}</text>
+                    <text align ="right" length="8">${line.printTaxNet()}</text>
+                    <text align ="right" length="8">${line.printTaxes()}</text>
+                </line> 
+            #end        
+        <line><text>------------------------------------------</text></line>        
+        <line></line>
+        <line></line>
+<!-- END OF TAXES ANALYSIS -->
+
+
+<!-- START OF PAYMENTS -->
+        <line size="1"><text align="center" length="42" bold="true">Payments</text></line>
+        <line>
+            <text align ="left" length="32" bold="true">Type</text>
+            <text align ="right" length="10" bold="true">Total</text>
+        </line>
+        <line><text>------------------------------------------</text></line> 
+            #foreach ($line in $payments.getPaymentLines())
+                <line>
+                    <text align ="left" length="22">${line.printType()}</text>
+                    <text align ="right" length="10">${line.printReason()}</text>
+                    <text align ="right" length="10">${line.printValue()}</text>
+                </line> 
+            #end
+        <line><text>------------------------------------------</text></line>
+        <line>
+            <text align ="left" length="32" bold="true">Total</text>
+            <text align ="right" length="10" bold="true">${payments.printPaymentsTotal()}</text>
+        </line>
+        <line></line>
+        <line></line>
+<!-- END OF PAYMENTS RECEIVED -->
+
+
+<!-- START OF TOTALS SUMMARY -->
+        <line><text>******************************************</text></line>
+        <line></line>
+        <line size="1"><text align="center" length="42" bold="true">SUMMARY</text></line>
+        <line><text>******************************************</text></line>
+        <line><text align ="left" length="32" bold="true">Tickets</text>
+            <text align ="right" length="10" bold="true">${payments.printSales()}</text>
+        </line>                
+        <line><text align ="left" length="32" bold="true">Ticket Lines</text>
+            <text align ="right" length="10" bold="true">${payments.printProductSalesRows()}</text>
+        </line>
+        <line><text align ="left" length="32" bold="true">Payments</text>
+            <text align ="right" length="10" bold="true">${payments.printPayments()}</text>
+        </line>      
+        <line><text align ="left" length="32" bold="true">Net Sales</text>
+            <text align ="right" length="10" bold="true">${payments.printSalesBase()}</text>
+        </line>
+        <line><text align ="left" length="32" bold="true">Tax</text>
+            <text align ="right" length="10" bold="true">${payments.printSalesTaxes()}</text>
+        </line>
+        <line><text align ="left" length="32" bold="true">Gross Sales</text>
+            <text align ="right" length="10" bold="true">${payments.printSalesTotal()}</text>
+        </line> 
+       <line></line>             
+        <line><text align ="left" length="32" bold="true">Gift Card Sales</text>
+            <text align ="right" length="10" bold="true">${payments.printGiftCardSalesTotal()}</text>
+        </line>
+<!-- END OF TOTALS SUMMARY -->
+    </ticket>
+</output>

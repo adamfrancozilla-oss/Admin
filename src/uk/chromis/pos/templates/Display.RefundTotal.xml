@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.0
+    Copyright 2015-2023 
+
+    http://www.chromis.co.uk
+ -->
+ 
+<output>   
+    <display>
+        <line>
+            <text align="left" length="13">Refund Total:</text>
+            <text align="right" length="7">${ticket.printRefundTotal()}</text>
+        </line>
+        <line>
+            <text align="center" length="20">Thank You</text>
+        </line>
+    </display>
+</output>

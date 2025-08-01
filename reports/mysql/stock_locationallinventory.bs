@@ -1,0 +1,63 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/stock_locationallinventory");
+
+
+report.setQuery("select "
+                + " p.reference, "  
+                + " p.name, "
+                + " c.name as categoryname, "
+                + " p.averagecost, "
+                + " p.pricesell, "
+                + " p.pricesellinc, "
+                + " l.name as location, "
+                + " s.units, "
+                + " t.rate "
+                + " from  stockcurrent as s "
+                + " join products as p on p.id=s.product "
+                + " join categories as c on p.category=c.id "
+                + " join locations as l on s.location=l.id "
+                + " join taxes as t on t.category=p.taxcat "
+                + " where p.isrecipe = false "
+                + " and ?(QBF_FILTER) "
+                + " order by l.name, p.name ");
+
+
+report.setLocation("s.location");
+report.setCategory("p.category");
+
+report.addSearchField("p.name");
+report.addSearchField("p.reference");
+report.addSearchField("p.code");
+
+report.includeLogo(true);
+
+report;
+

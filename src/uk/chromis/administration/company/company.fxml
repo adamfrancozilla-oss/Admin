@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="apAnchor" minHeight="595.0" minWidth="1000.0" prefHeight="595.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.company.CompanyController">
+    <children>        
+        <HBox layoutX="14.0" layoutY="47.0" minHeight="387.0" minWidth="1004.0" prefHeight="406.0" prefWidth="1188.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0">
+         <children>
+              <Pane prefHeight="929.0" prefWidth="1113.0">
+                  <children>
+                      <Pane layoutX="14.0" layoutY="14.0" prefHeight="277.0" prefWidth="923.0">
+                          <children>
+                              <Label fx:id="sectionLabel" layoutX="10.0" layoutY="10.0" prefHeight="20.0" prefWidth="238.0" styleClass="tabheaderlabel" text="%lbl.companyInformation">
+                                  <font>
+                                      <Font name="System Bold" size="14.0" />
+                                  </font>
+                              </Label>
+                              <Separator fx:id="separator" layoutX="5.0" layoutY="30.0" prefHeight="6.0" prefWidth="990.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="47.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.companyName" />
+                              <TextField fx:id="companyName" layoutX="170.0" layoutY="47.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="340.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="75.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.addressLine1" />
+                              <TextField fx:id="addressLine1" layoutX="170.0" layoutY="75.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="340.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="105.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.addressLine2" />
+                              <TextField fx:id="addressLine2" layoutX="170.0" layoutY="105.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="340.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="135.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.town" />
+                              <TextField fx:id="addressLine3" layoutX="170.0" layoutY="135.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="340.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="10.0" layoutY="165.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.postCode" />
+                              <TextField fx:id="postCode" layoutX="170.0" layoutY="165.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="201.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="516.0" layoutY="45.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.taxNumber" />
+                              <TextField fx:id="taxNumber" layoutX="676.0" layoutY="45.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="201.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="516.0" layoutY="75.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.registrationNumber" />
+                              <TextField fx:id="registrationNumber" layoutX="676.0" layoutY="75.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="201.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="516.0" layoutY="105.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.phone" />
+                              <TextField fx:id="phoneNumber" layoutX="676.0" layoutY="105.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="201.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="516.0" layoutY="135.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.email" />
+                              <TextField fx:id="emailAddr" layoutX="676.0" layoutY="135.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="201.0" />
+                              <Label alignment="CENTER_RIGHT" layoutX="516.0" layoutY="165.0" prefHeight="25.0" prefWidth="150.0" text="%lbl.webSite" />
+                              <TextField fx:id="webSite" layoutX="676.0" layoutY="165.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="201.0" />
+                              <Label layoutX="164.0" layoutY="47.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="164.0" layoutY="105.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="164.0" layoutY="135.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="164.0" layoutY="165.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="670.0" layoutY="45.0" prefHeight="25.0" prefWidth="3.0" text=":" />
+                              <Label layoutX="670.0" layoutY="75.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="670.0" layoutY="105.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="670.0" layoutY="135.0" prefHeight="25.0" text=":" />
+                              <Label layoutX="670.0" layoutY="165.0" prefHeight="25.0" text=":" />
+                          </children>
+                      </Pane>
+                  </children>
+              </Pane>
+         </children></HBox>         
+    </children>
+</AnchorPane>

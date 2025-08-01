@@ -1,0 +1,112 @@
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2022 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+
+
+package uk.chromis.pos.liquibase.triggers;
+
+import java.sql.Statement;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import liquibase.database.Database;
+import liquibase.database.jvm.JdbcConnection;
+import liquibase.exception.CustomChangeException;
+import liquibase.exception.DatabaseException;
+import liquibase.exception.SetupException;
+import liquibase.exception.ValidationErrors;
+import liquibase.resource.ResourceAccessor;
+
+/**
+ * @author John Lewis
+ */
+public class InsertPreventionTriggers implements liquibase.change.custom.CustomTaskChange {
+
+    private ResourceAccessor resourceAccessor;
+
+    @Override
+    public void execute(Database dtbs) throws CustomChangeException {
+
+        JdbcConnection conn = (JdbcConnection) dtbs.getConnection();
+
+        try {
+
+            String sql = " drop trigger if exists insert_applications; ";
+            Statement stmt = conn.createStatement();
+            stmt.execute(sql);
+
+            sql = " create definer = current_user "
+                    + " trigger insert_applications before insert on applications "
+                    + " for each row"
+                    + " begin "
+                    + " if (select count(1) from applications) > 0 then "
+                    + " SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Insert cancelled applications';"
+                    + " end if;"
+                    + " end; ";
+            stmt = conn.createStatement();
+            stmt.execute(sql);
+
+            sql = " drop trigger if exists insert_siteguid; ";
+            stmt = conn.createStatement();
+            stmt.execute(sql);
+
+            sql = " create definer = current_user "
+                    + " trigger insert_siteguid before insert on siteguid "
+                    + " for each row"
+                    + " begin "
+                    + " if (select count(1) from siteguid) > 0 then "
+                    + " SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Insert cancelled siteguid';"
+                    + " end if;"
+                    + " end; ";
+            stmt = conn.createStatement();
+            stmt.execute(sql);
+
+        } catch (SQLException ex) {
+         
+        } catch (DatabaseException ex) {
+            Logger.getLogger(InsertPreventionTriggers.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
+    }
+
+    @Override
+    public String getConfirmationMessage() {
+        return null;
+    }
+
+    @Override
+    public void setUp() throws SetupException {
+
+    }
+
+    @Override
+    public void setFileOpener(ResourceAccessor ra) {
+
+    }
+
+    @Override
+    public ValidationErrors validate(Database dtbs) {
+        return null;
+    }
+
+}

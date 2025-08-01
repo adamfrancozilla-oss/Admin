@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+
+    
+    <changeSet author="Chromis POS" id="add new property for 1.4.7">      
+        <insert tableName="systemproperties">
+            <column name="constant" value="STOCKDIARYSHOWALL"/>
+            <column name="defaultvalue" valueBoolean="false"/>
+            <column name="uservalue" valueBoolean="false"/>
+        </insert>         
+        <insert tableName="systemproperties">
+            <column name="constant" value="SHAREDTICKETBYUSER"/>
+            <column name="defaultvalue" valueBoolean="false"/>
+            <column name="uservalue" valueBoolean="false"/>
+        </insert>
+        <insert tableName="systemproperties">
+            <column name="constant" value="ALLOWSENTITEMREFUND"/>
+            <column name="defaultvalue" valueBoolean="false"/>
+            <column name="uservalue" valueBoolean="false"/>
+        </insert>  
+        <insert tableName="systemproperties">
+            <column name="constant" value="REGISTERCUSTOMER"/>
+            <column name="defaultvalue" valueBoolean="false"/>
+            <column name="uservalue" valueBoolean="false"/>
+        </insert>          
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="add reference column to stock diary for  1.4.7">      
+        <addColumn tableName="stockdiary">
+            <column name="reference" afterColumn="orderid"  type="varchar(255)"/>
+        </addColumn>         
+    </changeSet>
+    	
+    <changeSet author="Chromis POS" id="add ticketowner column to tickets for  1.4.7">      
+        <addColumn tableName="tickets">
+            <column name="ticketowner" afterColumn="customer"  type="varchar(40)"/>
+            <column name="tabledetails" afterColumn="ticketowner"  type="varchar(40)"/>
+            <column name="pickupid" afterColumn="ticketid"  type="int" defaultValue="0"/>
+        </addColumn>         
+    </changeSet>
+       
+    <changeSet author="Chromis POS" id="change ticket data structure for  1.4.7">      
+        <sql>drop trigger if exists update_ticketlines;</sql>
+        <sql>update ticketlines set units =(units * SIGN(soldprice));</sql>
+        <sql>update ticketlines set soldprice = ABS(soldprice);</sql>   
+        <customChange class="uk.chromis.pos.liquibase.update.RestoreUpdateTriggers" />               
+    </changeSet>
+   
+    <changeSet author="Chromis POS" id="add buytax to products  1.4.7">      
+        <addColumn tableName="products">
+            <column name="buytax" afterColumn="remotedisplayid"  type="varchar(40)"/>
+        </addColumn>                
+    </changeSet>      
+                       
+    <changeSet author="Chromis POS" id="refactors users 1.4.7">      
+        <customChange class="uk.chromis.pos.liquibase.update.RefactorUsers" />               
+    </changeSet>      
+            
+    <changeSet author="Chromis POS" id="add deliveryinfo column to sharedtickets for 1.4.7">      
+        <addColumn tableName="sharedtickets">
+            <column name="deliveryinfo"  type="${blob.type}"/>
+        </addColumn>         
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="add terminalid column to lineremoved for 1.4.7">      
+        <addColumn tableName="lineremoved">
+            <column name="terminalid" afterColumn="name"  type="varchar(40)"/>            
+        </addColumn>         
+    </changeSet>
+        
+    <changeSet author="Chromis POS" id="Insert delivery Category table 1.4.7"> 
+        <insert tableName="categories">
+            <column name="id" value="delivery"/>
+            <column name="name" value="Deliveries"/>
+            <column name="buttontext" value="Deliveries"/>
+            <column name="systemobject" valueBoolean="true"/>
+        </insert>  
+    </changeSet>    
+    
+    <changeSet author="Chromis POS" id="Insert delivery charge into Products table 1.4.7"> 
+        <sql>
+            insert into products (id, reference, code, codetype, name,  category, taxcat,  isservice, pricebuy, pricesell, 
+            iscatalog, display, sellunit, stockunit, buyunit,
+            managestock, systemobject ,remoteprinter, loyaltymultiplier )
+            values 
+            ('DeliveryCharge', 'Delivery-Charge', 'DeliveryCharge', 'CODE128', 'Delivery-Charge', 'delivery', 
+            (select id from taxcategories where systemobject = true limit 1 ), false, 0.00, 0.00, true ,'Delivery',  
+            '000-each', '000-each', '000-each', false, true, null, 0.0)                
+        </sql>
+        <sql><![CDATA[update products set display =  "<html> Delivery" where id ="DeliveryCharge"]]> </sql> 
+    </changeSet>    
+    
+    <changeSet author="Chromis POS" id="customer deliveries tables 1.4.7" >      
+        <createTable tableName="customer_delivery" > 
+            <column name="id" type="varchar(40)">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar(100)" />  
+            <column name="postcode" type="varchar(10)" />
+            <column name="phone" type="varchar(15)" />    
+            <column name="delivered" type="${boolean.type}" defaultValueBoolean="false"/>  
+            <column name="addressline1" type="varchar(50)"/> 
+            <column name="addressline2" type="varchar(50)"/>  
+            <column name="addressline3" type="varchar(50)"/> 
+            <column name="comments" type="varchar(200)"/>                       
+            <column name="deliverydate" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>     
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/> 
+        </createTable>
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet>
+        
+    <changeSet author="Chromis POS" id="sql excute processes tables 1.4.7" >      
+        <createTable tableName="sql_tasks" > 
+            <column name="id" type="varchar(40)">
+                <constraints primaryKey="true"/>
+            </column>                    
+            <column name="sql_execution" type="varchar(255)" />
+            <column name="effectivedate" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/>     
+            <column name="processed" type="${boolean.type}" defaultValueBoolean="false"/>  
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/> 
+        </createTable>
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="remove systemportery no required V1.4.7"  >                         
+        <sql> delete from systemproperties where constant ='CONSOLIDATEDWITHOUTPRICE' </sql>                                       
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="report setting V1.4.7"  >                         
+        <sql> update report_definition set report_category = false where id ='report022' </sql>                                       
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="Set up tax Job Scheduler V1.4.7"  >                         
+        <customChange class="uk.chromis.pos.liquibase.update.CreateTaxScheduler" />                                       
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="new dbpermissions v1.4.7">
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="access.alltickets"/>
+            <column name="section" value="##lbl.register"/>
+            <column name="displayname" value="##lbl.displayname78"/>
+            <column name="description" value="##lbl.description78"/>
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>   
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="access.registercustomer"/>
+            <column name="section" value="##lbl.register"/>
+            <column name="displayname" value="##lbl.displayname79"/>
+            <column name="description" value="##lbl.description79"/>
+            <column name="userdefined" valueBoolean="false"/>            
+        </insert>
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="access.resourcerecovery"/>
+            <column name="section" value="##lbl.administration"/>
+            <column name="displayname" value="##lbl.displayname80"/>
+            <column name="description" value="##lbl.description80"/>
+            <column name="userdefined" valueBoolean="false"/>            
+        </insert>
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="create recipe view v1.4.7" >
+        <createView viewName="recipes" 
+                    replaceIfExists="true"> 
+            select 
+            p.name as name, 
+            pr.name as ingredient, 
+            p.code, 
+            p.pricesell, 
+            p.pricesellinc, 
+            t.rate, 
+            pr.pricebuy,
+            i.quantity 
+            from 
+            recipe_ingredients as i 
+            join products as p on p.id=i.product 
+            join products as pr on pr.id=i.ingredient 
+            join taxes as t on t.category=p.taxcat 
+            where i.ingredient not  in (select distinct product
+            from  recipe_ingredients)
+            union all
+            select 
+            pc.name as name, 
+            pr.name as ingredient, 
+            pc.code, 
+            p.pricesell, 
+            p.pricesellinc, 
+            t.rate, 
+            pr.pricebuy,
+            i.quantity 
+            from 
+            recipe_ingredients as i
+            join recipe_ingredients as ri on i.product=ri.ingredient
+            join products as p on p.id=i.product 
+            join products as pr on pr.id=i.ingredient 
+            join taxes as t on t.category=p.taxcat 
+            join products as pc on pc.id=ri.product
+            where 
+            i.product in (select distinct product
+            from  recipe_ingredients)
+        </createView>
+    </changeSet> 
+
+
+
+    <changeSet author="Chromis POS" id="Add new reports 1.4.7">
+        <insert tableName="report_definition">  
+            <column name="id" value="report048"/>  
+            <column name="report_section" value="Customers"/>  
+            <column name="report_title" value="report.customerdeliveries"/>  
+            <column name="report_file" value="/reports/mysql/customer_deliveries"/>  
+            <column name="report_search" valueBoolean="true"/>
+            <column name="report_dates" valueBoolean="true"/>            
+        </insert> 
+        <insert tableName="report_definition">  
+            <column name="id" value="report049"/>  
+            <column name="report_section" value="Sales"/>  
+            <column name="report_title" value="report.salevoids"/>  
+            <column name="report_file" value="/reports/mysql/sale_voids"/>  
+            <column name="report_search" valueBoolean="true"/>
+            <column name="report_dates" valueBoolean="true"/>            
+        </insert> 
+        <insert tableName="report_definition">  
+            <column name="id" value="report050"/>  
+            <column name="report_section" value="Sales"/>  
+            <column name="report_title" value="report.categoryParentSales"/>  
+            <column name="report_file" value="/reports/mysql/sales_categoryparents"/>  
+            <column name="report_search" valueBoolean="false"/>
+            <column name="report_dates" valueBoolean="true"/>            
+        </insert> 
+        <insert tableName="report_definition">  
+            <column name="id" value="report051"/>  
+            <column name="report_section" value="Sales"/>  
+            <column name="report_title" value="report.userRefunds"/>  
+            <column name="report_file" value="/reports/mysql/sales_userrefunds"/>  
+            <column name="report_search" valueBoolean="false"/>
+            <column name="report_dates" valueBoolean="true"/>            
+        </insert> 
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add basecontent column to resources 1.4.7">     
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="resources" columnName="basecontent" />
+            </not>
+        </preConditions> 
+        <sql>alter table resources add column basecontent  mediumblob default null after content</sql>
+        <sql>alter table resources add column backupcontent  mediumblob default null after basecontent</sql>        
+        <sql>update resources set basecontent = content</sql>		
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new resource 92 1.4.7">       
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='92';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="resources">
+            <column name="id" value="92"/>          
+            <column name="name" value="Printer.ColumnHeaders"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="content" valueBlobFile="../../templates/Printer.ColumnHeaders.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.ColumnHeaders.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.ColumnHeaders.xml"/>
+        </insert>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new resource 93 1.4.7"> 
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='93';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="resources">
+            <column name="id" value="93"/>          
+            <column name="name" value="Printer.TicketLineExcl"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Printer.TicketLineExcl.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TicketLineExcl.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.TicketLineExcl.xml"/>
+        </insert>
+    </changeSet> 
+        
+    <changeSet author="Chromis POS" id="add new resource 94 1.4.7"> 
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='94';
+            </sqlCheck>
+        </preConditions>        
+        <insert tableName="resources">
+            <column name="id" value="94"/>          
+            <column name="name" value="Printer.TicketLineInc"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Printer.TicketLineInc.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.TicketLineInc.xml"/>             
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.TicketLineInc.xml"/>        
+        </insert>
+    </changeSet> 
+    
+    <changeSet author="Chromis POS" id="add new resource 95 1.4.7"> 
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='95';
+            </sqlCheck>
+        </preConditions>        
+        <insert tableName="resources">
+            <column name="id" value="95"/>          
+            <column name="name" value="Ticket.LineDisplayExcl"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Ticket.LineDisplayExcl.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineDisplayExcl.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Ticket.LineDisplayExcl.xml"/>
+        </insert>
+    </changeSet> 
+    
+    <changeSet author="Chromis POS" id="add new resource 96 1.4.7"> 
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='96';
+            </sqlCheck>
+        </preConditions>        
+        <insert tableName="resources">
+            <column name="id" value="96"/>          
+            <column name="name" value="Ticket.LineDisplayInc"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Ticket.LineDisplayInc.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Ticket.LineDisplayInc.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Ticket.LineDisplayInc.xml"/>
+        </insert>
+    </changeSet>   
+
+    <changeSet author="Chromis POS" id="add new resource 97 1.4.7">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from resources where id='97';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="resources">
+            <column name="id" value="97"/>
+            <column name="name" value="Printer.Delivery"/>
+            <column name="restype" valueNumeric="0"/>
+            <column name="extension" value="xml"/>  
+            <column name="content" valueBlobFile="../../templates/Printer.Delivery.xml"/>
+            <column name="basecontent" valueBlobFile="../../templates/Printer.Delivery.xml"/>
+            <column name="backupcontent" valueBlobFile="../../templates/Printer.Delivery.xml"/>
+        </insert>   
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="update reports 1.4.7">
+        <sql>update report_definition set report_section = 'Tax' where id = 'report023'</sql>
+        <sql>update report_definition set report_section = 'Tax' where id = 'report024'</sql>
+        <sql>update report_definition set report_section = 'Tax' where id = 'report025'</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="Create receiptedorderlines table 1.4.7)">     
+        <createTable tableName="receiptedorderlines">
+            <column name="id" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="orderid" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column> 
+            <column name="lineno" type="int">
+                <constraints nullable="false"/>
+            </column> 
+            <column name="stockcode" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>           
+            <column name="productname" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="uomdescription" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>           
+            <column name="qty" type="numeric(12,3)" defaultValueNumeric="1.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="orderbalance" type="numeric(12,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>             
+            <column name="qtyreceived" type="numeric(12,3)" defaultValueNumeric="1.0">
+                <constraints nullable="false"/>
+            </column>     
+            <column name="taxrate" type="numeric(12,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                     
+            <column name="receivedcost" type="numeric(12,3)" defaultValueNumeric="1.0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="receiptdate" type="timestamp"/>  
+            <column name="fullorder" type="${boolean.type}" defaultValueBoolean="true"/>
+            <column name="invoiceno" type="varchar(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deliverycost" type="numeric(12,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>            
+        </createTable>            
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet>  
+
+    <changeSet author="Chromis POS" id="add orderbalance column to supplierorderlines 1.4.7">     
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="supplierorderlines" columnName="orderbalance"/>
+            </not>
+        </preConditions> 
+        <addColumn tableName="supplierorderlines" >
+            <column name="orderbalance" type="numeric(12,3)" defaultValueNumeric="0.00" afterColumn="qty">
+                <constraints nullable="false"/>
+            </column>   
+        </addColumn>       	
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new triggers 1.4.7"  >                         
+        <customChange class="uk.chromis.pos.liquibase.update.AddOrderlineTrigger" />                                        
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add siteguid to receiptedorderlines 1.4.7"  >                                 
+        <customChange class="uk.chromis.pos.liquibase.update.SingleSiteGUIDTable">
+            <param name="sqlQuery" value="alter table receiptedorderlines add column siteguid varchar(50) not null default"/>
+        </customChange>                                        
+    </changeSet>
+
+</databaseChangeLog>
+

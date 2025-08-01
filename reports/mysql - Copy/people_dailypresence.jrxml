@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="dailypresence" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="3d54f578-a590-4edb-bf04-52e173e8f34e">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.3310000000000006"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="FROMDATE" class="java.util.Date" isForPrompting="false"/>
+	<parameter name="TODATE" class="java.util.Date" isForPrompting="false"/>
+	<parameter name="LOGO" class="java.awt.image.BufferedImage" isForPrompting="false">
+		<parameterDescription><![CDATA[company logo]]></parameterDescription>
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DATEFORMAT" class="java.lang.String">
+		<defaultValueExpression><![CDATA["dd-MM-yyyy"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="REPORT_COMPANY_BUNDLE" class="java.util.ResourceBundle"/>
+	<field name="employee" class="java.lang.String"/>
+	<field name="type" class="java.lang.String"/>
+	<field name="date" class="java.sql.Date"/>
+	<field name="shifttotal" class="java.lang.Integer"/>
+	<field name="starttime" class="java.sql.Timestamp"/>
+	<field name="endtime" class="java.sql.Timestamp"/>
+	<field name="breaktotal" class="java.lang.Integer"/>
+	<variable name="breaks" class="java.lang.Integer" resetType="Group" resetGroup="dayshift" calculation="Sum">
+		<variableExpression><![CDATA[$F{breaktotal}]]></variableExpression>
+	</variable>
+	<variable name="totalshifts" class="java.lang.Integer" resetType="Group" resetGroup="person" calculation="Sum">
+		<variableExpression><![CDATA[$F{shifttotal}]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="shifts" class="java.lang.Integer" resetType="Group" resetGroup="dayshift" calculation="Sum">
+		<variableExpression><![CDATA[$F{shifttotal}]]></variableExpression>
+	</variable>
+	<variable name="totalbreaks" class="java.lang.Integer" resetType="Group" resetGroup="person" calculation="Sum">
+		<variableExpression><![CDATA[$F{breaktotal}]]></variableExpression>
+	</variable>
+	<variable name="grandtotalshifts" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{shifttotal}]]></variableExpression>
+	</variable>
+	<variable name="grandtotalbreaks" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{breaktotal}]]></variableExpression>
+	</variable>
+	<group name="person">
+		<groupExpression><![CDATA[$F{employee}]]></groupExpression>
+		<groupHeader>
+			<band height="34">
+				<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				<rectangle>
+					<reportElement x="0" y="0" width="535" height="16" backcolor="#EDEBEB" uuid="f3f44884-ae68-4197-ab50-6fae74934bcf">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<graphicElement>
+						<pen lineWidth="0.0"/>
+					</graphicElement>
+				</rectangle>
+				<textField pattern="" isBlankWhenNull="false">
+					<reportElement key="textField-4" mode="Transparent" x="0" y="1" width="115" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="9887af92-5d91-4318-a71b-3f0f41f8cccd"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+						<font fontName="SansSerif" size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+						<paragraph lineSpacing="Single"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{employee}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="153" y="18" width="80" height="15" uuid="91d7b262-f152-443d-bd08-ddaeb01a72b5">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Left">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.clockin}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="360" y="18" width="82" height="15" uuid="49563339-eaf2-47ab-a450-90b4c84c420f">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.breaklength}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="450" y="18" width="82" height="15" uuid="660dcb6f-1bc0-4734-a7a9-a2e037b8ee5d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.timeworked}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="0" y="18" width="72" height="15" uuid="fe7a332e-034c-47bb-880d-e243f01a13d1"/>
+					<textElement>
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.dayofweek}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="256" y="18" width="58" height="15" uuid="fd046faf-ac42-491f-86c2-4a4ff18e48e8">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Left">
+						<font size="8" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.clockout}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="25">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<line>
+					<reportElement x="0" y="19" width="535" height="1" uuid="a53939e3-dab0-4aab-840b-7051832d6232">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+				</line>
+				<textField>
+					<reportElement x="369" y="2" width="100" height="15" uuid="e6510b3a-1cf0-47da-bde0-0ee6d0e6a1e5">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.totaltimeworked}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="475" y="2" width="59" height="15" uuid="878a08e7-d340-4927-b784-7bdd864d7eee">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[String.format("%2d:%02d", ($V{totalshifts} - $V{totalbreaks})/3600, (($V{totalshifts} - $V{totalbreaks})%3600)/60)]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="dayshift">
+		<groupExpression><![CDATA[$F{date}]]></groupExpression>
+		<groupHeader>
+			<band>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="36">
+				<textField>
+					<reportElement x="350" y="2" width="120" height="15" isRemoveLineWhenBlank="true" uuid="6326d1ed-70e8-4fd8-8ea8-1e900aa77061">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$V{breaks} >0]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="false" isItalic="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.dailybreaks}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="475" y="18" width="59" height="15" uuid="1aa52f44-9625-424c-b2b7-bbcf7105a042">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[String.format("%2d:%02d", ($V{shifts} - $V{breaks})/3600, (($V{shifts} - $V{breaks})%3600)/60)]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="475" y="2" width="59" height="15" isRemoveLineWhenBlank="true" uuid="5a137ffe-e0f3-440c-8c4d-00c1367c0f9b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$V{breaks} >0]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[String.format("%2d:%02d", $V{breaks}/3600, ($V{breaks}%3600)/60)]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="370" y="18" width="100" height="15" uuid="a9758cf9-36e7-4915-a8f1-16e68aa47018">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font isBold="false" isItalic="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$R{label.dailyworked}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="0" y="33" width="535" height="1" forecolor="#DED7D7" uuid="7e50dce5-4ce8-43d7-be2e-0b8499b6388c">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+				</line>
+				<line>
+					<reportElement x="329" y="1" width="205" height="1" forecolor="#DED7D7" uuid="86943e53-404d-450e-8e57-14058a3732ef">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+				</line>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band height="73" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-18" mode="Transparent" x="137" y="32" width="263" height="20" forecolor="#0A0BFF" backcolor="#FFFFFF" uuid="64d16860-5a4c-41dd-aad7-05d11541ba50">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="14" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{title.dailypresence}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-19" mode="Opaque" x="439" y="0" width="95" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="593acbcc-e425-4cdd-9fee-8002c041320f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top" rotation="None">
+					<font fontName="Serif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.printed}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMM d, yyyy h:mm:ss a">
+				<reportElement x="400" y="15" width="133" height="15" uuid="d0a9d71e-9ef9-4c7a-bb43-e022a8769f0b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Serif"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat(($P{DATEFORMAT}.isEmpty())?"dd-MM-yyyy":$P{DATEFORMAT}).format(new Date())]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-10" mode="Opaque" x="0" y="54" width="50" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="bedbb7a1-9a64-4f56-b8ad-5e5021aa5d30"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($P{FROMDATE}.equals( $P{TODATE} ))?$R{label.date}:$R{label.period}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField-2" mode="Transparent" x="50" y="54" width="60" height="15" uuid="18e8bd2c-6251-4248-827e-636b8527ec26">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat($P{DATEFORMAT}).format($P{FROMDATE})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-1" mode="Transparent" x="114" y="54" width="10" height="15" uuid="ba493849-693d-4faf-85b8-217367ccb670">
+					<printWhenExpression><![CDATA[!($P{FROMDATE}.equals( $P{TODATE} ))]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[-]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement key="textField-3" mode="Transparent" x="127" y="54" width="110" height="15" uuid="80ac8c13-2c1d-4154-aa2a-5362e50cdeb3">
+					<printWhenExpression><![CDATA[!($P{FROMDATE}.equals( $P{TODATE} ))]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat($P{DATEFORMAT}).format($P{TODATE})]]></textFieldExpression>
+			</textField>
+			<image onErrorType="Blank" evaluationTime="Report">
+				<reportElement x="0" y="0" width="137" height="43" uuid="42296e0d-31f3-4c25-915a-1c3376ade3e0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{LOGO}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="0" y="71" width="535" height="1" uuid="95538b8d-9df0-46c6-b490-c39e2f8984b0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band/>
+	</pageHeader>
+	<columnHeader>
+		<band/>
+	</columnHeader>
+	<detail>
+		<band height="16">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{type}.equalsIgnoreCase("shift")]]></printWhenExpression>
+			<textField pattern="EEE d MMM" isBlankWhenNull="false">
+				<reportElement key="textField-4" mode="Opaque" x="0" y="0" width="60" height="15" forecolor="#000000" backcolor="#FFFFFF" uuid="2c7558f4-f7b1-4a67-b17f-95f7ec100357">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="78" y="1" width="36" height="15" uuid="29aec51c-07ed-4862-8773-9d8c436cc29e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{type}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="153" y="1" width="89" height="15" uuid="05cda554-841e-4432-8371-a33d11962b91">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[uk.chromis.format.Formats.TIME.formatValue($F{starttime})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="477" y="0" width="57" height="15" uuid="baddaad3-67d0-48e2-8204-dd0a0c3cba26">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[String.format("%2d:%02d", $F{shifttotal}/3600, ($F{shifttotal}%3600)/60)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="256" y="1" width="91" height="15" uuid="b5000022-92a3-4ea1-91a1-14babca879e0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[uk.chromis.format.Formats.TIME.formatValue($F{endtime})]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="16">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[$F{type}.equalsIgnoreCase("break")]]></printWhenExpression>
+			<textField>
+				<reportElement x="78" y="1" width="37" height="15" isRemoveLineWhenBlank="true" uuid="258d8d36-f6df-4029-b335-cb461852fe59">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{breaktotal} >0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{type}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="153" y="1" width="87" height="15" uuid="a1b5ec36-28d7-40a8-b5ad-abc986270653">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$F{breaktotal} >0]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[uk.chromis.format.Formats.TIME.formatValue($F{starttime})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="360" y="1" width="62" height="15" isRemoveLineWhenBlank="true" printWhenGroupChanges="person" uuid="af072b3b-cb2a-410d-8286-751493354726">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{breaktotal} >0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[String.format("%2d:%02d", $F{breaktotal}/3600, ($F{breaktotal}%3600)/60)]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="257" y="1" width="87" height="15" uuid="4ca5bc03-fc33-442f-aac2-f99a942ec333">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{breaktotal} >0]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[uk.chromis.format.Formats.TIME.formatValue($F{endtime})]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band/>
+	</columnFooter>
+	<pageFooter>
+		<band height="41">
+			<textField pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-6" mode="Opaque" x="485" y="10" width="20" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="e4f17b48-01b4-4d07-b9e3-cbdf3fe37806"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" pattern="" isBlankWhenNull="false">
+				<reportElement key="textField-7" mode="Opaque" x="515" y="10" width="20" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="a2464509-6d90-4949-bbef-b5c282815438"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-5" mode="Opaque" x="505" y="10" width="10" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="2229719d-c4e4-4dee-96bd-68489852a75a"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#FFFFFF"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top" rotation="None">
+					<font fontName="SansSerif" size="10" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="46">
+			<textField evaluationTime="Page">
+				<reportElement x="375" y="8" width="94" height="15" uuid="8366a0e0-57a0-422a-a5bb-cd1f93a214fb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$R{label.grandtotal}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="0" width="532" height="1" uuid="62127e8e-a3bd-4526-b810-ad0491ce5e0a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<textField evaluationTime="Page">
+				<reportElement x="470" y="8" width="64" height="15" uuid="ce424cfd-b391-45be-8ad2-0cc6288018da">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[String.format("%2d:%02d", ($V{grandtotalshifts} - $V{grandtotalbreaks})/3600, (($V{grandtotalshifts} - $V{grandtotalbreaks})%3600)/60)]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

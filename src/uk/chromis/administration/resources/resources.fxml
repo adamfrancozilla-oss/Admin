@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="apAnchor" minHeight="700.0" minWidth="1000.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.resources.ResourceController">
+    <children>
+      <Pane fx:id="listpane" layoutX="15.0" layoutY="80.0" maxHeight="-Infinity" minHeight="610.0" prefWidth="337.0">
+         <children>
+              <HBox fx:id="hbox" maxHeight="-Infinity" minHeight="610.0" minWidth="327.0" prefHeight="${apAnchor.height-100}" prefWidth="337.0">
+                  <children>
+                      <StackPane fx:id="spane" layoutX="10.0" maxHeight="-Infinity" minHeight="610.0" prefHeight="${apAnchor.height-100}" prefWidth="337.0" style="-fx-background-color: transparent;">
+                              <TableView fx:id="mainTable" maxHeight="-Infinity" prefHeight="${apAnchor.height-100}" prefWidth="337.0">
+                                  <columns>
+                                      <TableColumn fx:id="resourceName" prefWidth="214.0" text="%tablecol.resource" />
+                                      <TableColumn fx:id="resourceType" prefWidth="100.0" text="%tablecol.resourceType" />
+                                  </columns>
+                              </TableView>
+                      </StackPane>
+                  </children>
+              </HBox>
+         </children>
+      </Pane>
+        <VBox fx:id="resourceVBox" layoutX="379.0" layoutY="120.0" maxHeight="-Infinity" minHeight="566.0" prefHeight="${apAnchor.height-140}" prefWidth="795.0" spacing="5.0" style="-fx-border-color: #A6A6A6;" />
+        <Label layoutX="383.0" layoutY="72.0" prefHeight="25.0" prefWidth="100.0" text="%lbl.resourceName" />
+        <TextField fx:id="resName" layoutX="489.0" layoutY="72.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="185.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 1;" />
+        <ToolBar fx:id="imageBar" layoutX="837.0" layoutY="63.0" prefHeight="38.0" prefWidth="85.0" />
+        <Label fx:id="lblSize" alignment="CENTER" layoutX="684.0" layoutY="67.0" prefHeight="38.0" prefWidth="142.0" style="-fx-border-color: #000000;" text="Label">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+      <ToolBar fx:id="recoveryBar" layoutX="930.0" layoutY="63.0" prefHeight="38.0" prefWidth="85.0" />         
+    </children>
+    <padding>
+        <Insets right="10.0" top="10.0" />
+    </padding>
+</AnchorPane>

@@ -1,0 +1,55 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/sales_extendedcashregisterlog");
+
+
+report.setQuery(
+            "select "
+            + " t.ticketid as ticket_no, "
+            + " r.datenew as ticket_date, "
+            + " p.total as money, " 
+            + " c.name as customer, "
+            + " p.description as description, " 
+            + " s.name as site "
+            + " from receipts as r "
+            + " left join tickets as t on r.id = t.id "
+            + " left join payments as p on r.id = p.receipt "
+            + " left join customers as c on t.customer = c.id "
+            + " join sites as s on s.guid=r.siteguid "
+            + " where ?(QBF_FILTER) "
+            + " order by r.siteguid, r.datenew");
+
+report.addDateParameter("r.datenew");
+report.addDateParameter("r.datenew");
+
+report.includeLogo(true);
+
+return report;

@@ -1,0 +1,17 @@
+#Include elements should not include <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+ 
+<line></line>
+<line>
+	<text align ="left" length="17">Item</text>
+	<text align ="right" length="8">Price</text>
+	<text align ="right" length="8">Qty</text>
+	<text align ="right" length="9">Value</text>
+</line>
+<line><text align="left" length="42">------------------------------------------</text></line>

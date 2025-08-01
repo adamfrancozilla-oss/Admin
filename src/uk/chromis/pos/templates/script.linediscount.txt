@@ -1,0 +1,56 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2023 
+
+    http://www.chromis.co.uk
+*/
+
+
+
+import uk.chromis.pos.ticket.TicketLineInfo;
+import uk.chromis.pos.forms.AppLocal;
+import java.awt.Toolkit;
+import uk.chromis.commons.dialogs.JAlertPane;
+
+discountRate = 1 - (sales.getInputValue())/100;
+
+index = sales.getSelectedIndex();
+
+if (discountRate != 1){
+if (index >= 0) {
+      line = ticket.getLine(index);
+      if (line.discountAllowed() && line.getDiscounted().equals("no") && !line.isTierPriced()){
+	   sales.applyDiscount(line, sales.getInputValue()/100); 
+        } else{
+	    if (line.discountNotAllowed()){
+	       JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.cannotdiscount"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);          	   				
+	       return;         
+	    }
+	    if (line.getDiscounted().equals("yes") || line.isTierPriced() ){
+	       JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.discountapplied"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);         	
+	       return;
+	    }
+        }
+
+        if (discountRate < (1-line.getMaxDiscountRate()/100) )
+            {
+               JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.maxdiscount"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);          	   					   				
+	       return;
+            }  
+         
+               JAlertPane.messageBox(JAlertPane.INFORMATION, AppLocal.getIntString("message.itemsdiscounted"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);          	   				   				
+     } 
+} else {
+	if (index >= 0) {
+        line = ticket.getLine(index);
+		if (line.getDiscounted().equals("yes") || line.isTierPriced() ){
+               		if (JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.removediscount"), 
+				16, new Dimension(125, 50), JAlertPane.YES_NO_OPTION) == 5){          	
+			 sales.removeDiscount(line);
+               		}
+			return;
+		}
+	}
+}
+

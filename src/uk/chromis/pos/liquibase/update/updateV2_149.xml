@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+
+
+    
+    <changeSet author="Chromis POS" id="Schema Start Marker 1.49" />
+    
+    <changeSet author="Chromis POS" id="Fix spelling issue for Printer.NormalCategories resource " >
+        <sql>update resources set name = 'Printer.NormalCategories' where id = '98'</sql>
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="New import mapping for kitchen description v1.4.9" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from importmappings where columnindex=14;
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="importmappings">
+            <column name="targettable" value="products"/>
+            <column name="targetdescription" value="Insert into Products"/>
+            <column name="target" value="kitchendescription"/>
+            <column name="commonname" value="Kitchen Description"/> 
+            <column name="datatype" value="String"/>
+            <column name="columnindex" valueNumeric="14"/>
+            <column name="fielddetails" value="details.kitchenDescription"/>                       
+        </insert>   
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="New access locked tables permission v1.4.9" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from dbpermissions where classname = 'access.lockedtables';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="access.lockedtables"/>
+            <column name="section" value="##lbl.register"/>
+            <column name="displayname" value="##lbl.displayname81"/>
+            <column name="description" value="##lbl.description81"/>
+            <column name="userdefined" valueBoolean="false"/>            
+        </insert>  
+    </changeSet>
+   
+   
+    <changeSet author="Chromis POS" id="Repair Sequences if required"  >                                 
+        <customChange class="uk.chromis.pos.liquibase.update.SequenceRepairs" />                                           
+    </changeSet>
+   
+   
+    <changeSet author="Chromis POS" id="Schema End Marker 1.49" />    
+    
+</databaseChangeLog>
+

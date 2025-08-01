@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="apAnchor" minHeight="990.0" minWidth="1000.0" prefHeight="990.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.floors.FloorsController">
+    <children>       
+     
+        <Pane layoutX="10.0" layoutY="57.0" prefHeight="929.0" prefWidth="1113.0">
+            <children>
+                <TableView fx:id="floors" layoutY="4.0" prefHeight="294.0" prefWidth="312.0">
+                    <columns>
+                        <TableColumn fx:id="floorName" prefWidth="311.0" text="%tablecol.floor" />
+                    </columns>
+                </TableView>
+                <TableView fx:id="places" layoutX="538.0" layoutY="4.0" prefHeight="294.0" prefWidth="570.0">
+                    <columns>
+                        <TableColumn fx:id="placeName" prefWidth="208.0" styleClass="left" text="%tablecol.tableName" />
+                        <TableColumn fx:id="placePosition" editable="false" prefWidth="139.0" styleClass="center" text="%tablecol.position">
+                     <columns>
+                        <TableColumn fx:id="placeX" prefWidth="65.0" text="X" />
+                        <TableColumn fx:id="placeY" prefWidth="66.0" text="Y" />
+                     </columns></TableColumn>
+                  <TableColumn fx:id="placePosition1" editable="false" prefWidth="167.0" styleClass="center" text="%tablecol.buttonSize">
+                     <columns>
+                        <TableColumn fx:id="placeWidth" prefWidth="66.0" text="Width" />
+                        <TableColumn fx:id="placeHeight" prefWidth="67.0" text="Height" />
+                     </columns>
+                  </TableColumn>
+                  <TableColumn fx:id="covers" prefWidth="75.0" styleClass="center" text="%tablecol.covers" />
+                    </columns>
+                </TableView>
+                <Label layoutX="334.0" layoutY="8.0" prefHeight="25.0" prefWidth="181.0" text="%lbl.floorName">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Label>
+                <TextField fx:id="txtFloorName" layoutX="334.0" layoutY="37.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="181.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;"/>
+                <ToolBar fx:id="imageBar" layoutX="334.0" layoutY="67.0" prefHeight="33.0" prefWidth="181.0" />
+                <ScrollPane fx:id="scrollPane" hbarPolicy="ALWAYS" layoutY="307.0" prefHeight="600.0" prefWidth="1113.0" style="-fx-background-color: #c6c6c6;" styleClass="floor-pane" vbarPolicy="ALWAYS">
+                    <content>
+                        <ImageView fx:id="floorImage" fitHeight="609.0" fitWidth="1097.0" pickOnBounds="true" preserveRatio="true" />
+                    </content>
+                </ScrollPane>
+            </children>
+        </Pane>         
+    </children>
+</AnchorPane>

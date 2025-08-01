@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import uk.chromis.custom.controls.ExtendedComboBox?>
+<?import uk.chromis.custom.toggleswitch.ToggleSwitch?>
+
+<AnchorPane fx:id="apAnchor" minHeight="700.0" minWidth="1000.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.employees.AbsencesController">
+    <children>
+        <Label fx:id="lblSeletedTitle" alignment="CENTER_RIGHT" layoutX="733.0" layoutY="57.0" prefHeight="25.0" prefWidth="250.0" text="label" AnchorPane.rightAnchor="63.0">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label> 
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" minWidth="974.0" prefHeight="6.0" prefWidth="${apAnchor.width-10}" />
+        <TabPane fx:id="tpDataPane" layoutX="15.0" layoutY="80.0" minHeight="316.0" minWidth="974.0" prefHeight="316.0" prefWidth="${apAnchor.width-37}" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="tpLeaves" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.employeeAbsences">
+                    <content>
+                        <Pane fx:id="absencePane" minWidth="974.0" prefHeight="287.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Label fx:id="lblEmployeeName" alignment="CENTER_RIGHT" layoutX="2.0" layoutY="10.0" maxHeight="25.0" maxWidth="100.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.employeeName" />
+                                <ExtendedComboBox fx:id="cmbEmployee" layoutX="164.0" layoutY="10.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="45.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.absenceReason" />
+                                <ExtendedComboBox fx:id="cmdLeaveReason" layoutX="164.0" layoutY="45.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="80.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.startDate" />
+                                <DatePicker fx:id="dpLeaveStart" layoutX="164.0" layoutY="80.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <Label alignment="CENTER_RIGHT" layoutY="115.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.endDate" />
+                                <DatePicker fx:id="dpLeaveEnd" layoutX="164.0" layoutY="115.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <TextArea fx:id="txtAreaComments" layoutX="164.0" layoutY="150.0" prefHeight="132.0" prefWidth="438.0" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="150.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.comments" />
+                                <Label layoutX="419.0" layoutY="116.0" prefHeight="25.0" prefWidth="108.0" text="%lbl.days" />
+                                <TextField fx:id="txtDays" editable="false" layoutX="383.0" layoutY="116.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="31.0" />
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>
+                <Tab fx:id="tpReasons" text="%tab.absenceReasons">
+                    <content>
+                        <Pane fx:id="reasonsPane" minWidth="974.0" prefHeight="290.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Pane layoutX="2.0" layoutY="15.0" prefHeight="235.0" prefWidth="626.0">
+                                    <children>
+                                        <Label alignment="CENTER_RIGHT" layoutX="4.0" layoutY="20.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.absenceReason" />
+                                        <Label alignment="CENTER_RIGHT" layoutX="4.0" layoutY="55.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.paidAbsence" />
+                                        <TextField fx:id="txtAbsenceReason" layoutX="150.0" layoutY="20.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="200.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                        <ToggleSwitch fx:id="tsPaidAbsence" layoutX="152.0" layoutY="59.0" prefHeight="18.0" prefWidth="33.0" />
+                                    </children>
+                                </Pane>
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>
+                <Tab fx:id="tpBreaks" text="%tab.breaks">
+                    <content>
+                        <Pane fx:id="breaksPane" minWidth="974.0" prefHeight="290.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Pane layoutX="1.0" layoutY="9.0" prefHeight="272.0" prefWidth="807.0">
+                                    <children>
+                                        <Label alignment="CENTER_RIGHT" layoutX="4.0" layoutY="10.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.breakDescription" />
+                                        <TextField fx:id="txtBreak" layoutX="150.0" layoutY="10.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="200.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                        <Label alignment="CENTER_RIGHT" layoutX="4.0" layoutY="102.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.comments" />
+                                        <TextArea fx:id="txtAreaBreakComments" layoutX="150.0" layoutY="102.0" prefHeight="156.0" prefWidth="450.0" />
+                                      <ToggleSwitch fx:id="tsVisible" layoutX="151.0" layoutY="76.0" prefHeight="18.0" prefWidth="33.0" />
+                                      <Label alignment="CENTER_RIGHT" layoutX="4.0" layoutY="72.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.visible" />
+                              <Spinner fx:id="durationSpinner" editable="true" layoutX="151.0" layoutY="44.0" prefHeight="25.0" prefWidth="86.0" />
+                              <Label layoutX="248.0" layoutY="44.0" prefHeight="25.0" prefWidth="103.0" text="%lbl.inminutes" />
+                                    </children>
+                                </Pane>
+                        <Label alignment="CENTER_RIGHT" layoutX="4.0" layoutY="53.0" prefHeight="25.0" prefWidth="140.0" text="%lbl.duration" />
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <HBox layoutX="14.0" layoutY="400.0" maxHeight="-Infinity" minHeight="290.0" minWidth="1014.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="14.0">
+            <children>
+                <StackPane fx:id="tableHolder" layoutX="10.0" maxHeight="-Infinity" minHeight="290.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" style="-fx-background-color: transparent;">
+                    <children>                  
+                        <TableView fx:id="mainTable" layoutX="5.0" layoutY="170.0" maxHeight="-Infinity" minHeight="290.0" minWidth="974.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}">
+                            <columns>
+                                <TableColumn fx:id="employeeName" prefWidth="150.0" styleClass="left" text="%tablecol.employeeName" />
+                                <TableColumn fx:id="leaveReason" prefWidth="200.0" styleClass="left" text="%tablecol.absenceReason" />
+                                <TableColumn fx:id="leaveStart" prefWidth="117.0" styleClass="center" text="%tablecol.leaveStart" />
+                                <TableColumn fx:id="leaveEnd" prefWidth="117.0" styleClass="center" text="%tablecol.leaveEnd" />
+                                <TableColumn fx:id="paidLeave" prefWidth="80.0" styleClass="center" text="%tablecol.absencePaid" />
+                                <TableColumn fx:id="leaveDays" prefWidth="100.0" styleClass="center" text="%tablecol.days" />
+                                <TableColumn fx:id="comments" prefWidth="450.0" styleClass="left" text="%tablecol.comments" />
+                            </columns>
+                        </TableView>  
+                        <TableView fx:id="reasonsTable" layoutX="5.0" layoutY="170.0" maxHeight="-Infinity" minHeight="290.0" minWidth="974.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}">
+                            <columns>
+                                <TableColumn fx:id="absenceReason" prefWidth="300.0" styleClass="left" text="%tablecol.absenceReasons" />
+                                <TableColumn fx:id="absencePaid" prefWidth="100.0" styleClass="center" text="%tablecol.absencePaid" />                           
+                            </columns>
+                        </TableView> 
+                        <TableView fx:id="breaksTable" layoutX="5.0" layoutY="170.0" maxHeight="-Infinity" minHeight="290.0" minWidth="974.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}">
+                            <columns>
+                                <TableColumn fx:id="breakName" prefWidth="241.0" styleClass="left" text="%tablecol.breaks" />
+                        <TableColumn fx:id="duration" prefWidth="106.0" styleClass="left" text="%tablecol.duration" />
+                                <TableColumn fx:id="visible" prefWidth="206.0" styleClass="center" text="%tablecol.visible" />
+                                <TableColumn fx:id="notes" prefWidth="788.0" styleClass="left" text="%tablecol.comments" />                            
+                            </columns>
+                        </TableView>   
+                    </children>                  
+                </StackPane>
+            </children>
+        </HBox>        
+    </children>
+</AnchorPane>

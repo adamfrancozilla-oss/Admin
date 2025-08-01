@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="longblob" dbms="mysql"/>
+    <property name="blob.type" value="longblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+
+    
+    <changeSet author="Chromis POS" id="add new property for SC refund 1.4.6">      
+        <insert tableName="systemproperties">
+            <column name="constant" value="EXCLUDESC"/>
+            <column name="defaultvalue" valueBoolean="false"/>
+            <column name="uservalue" valueBoolean="false"/>
+        </insert>         
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="add new blobreader function v1.4.5">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from dbpermissions where classname='BlobReader';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="BlobReader"/>
+            <column name="section" value="##lbl.sectiontools"/>
+            <column name="displayname" value="##lbl.displayname65"/>
+            <column name="description" value="##lbl.description65"/>
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>   
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new linenotes function v1.4.5">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from dbpermissions where classname='button.notes';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="button.notes"/>
+            <column name="section" value="##lbl.sectionbuttons"/>
+            <column name="displayname" value="##lbl.displayname66"/>
+            <column name="description" value="##lbl.description66"/>
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>   
+    </changeSet>    
+        
+    <changeSet author="Chromis POS" id="add new refund to debt v1.4.5">    
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from dbpermissions where classname='refund.debt';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="refund.debt"/>
+            <column name="section" value="##lbl.sectionpayments"/>
+            <column name="displayname" value="##lbl.displayname67"/>
+            <column name="description" value="##lbl.description67"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>  
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id="add SystemProperty values 1.4.6"> 
+        <insert tableName="systemproperties">
+            <column name="constant" value="RECEIPTAUTOCLOSE"/>
+            <column name="defaultvalue" value="10"/>
+            <column name="uservalue" value="0"/>
+        </insert> 
+        <insert tableName="systemproperties">
+            <column name="constant" value="POPREFIX"/>
+            <column name="defaultvalue" value="PO"/>
+            <column name="uservalue" value="PO"/>
+        </insert>         
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new dbpermissions for custom card payments"> 
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="payment.cmagcard1"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname68"/>
+            <column name="description" value="##lbl.description68"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="payment.cmagcard2"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname69"/>
+            <column name="description" value="##lbl.description69"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>        
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="payment.cmagcard3"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname70"/>
+            <column name="description" value="##lbl.description70"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="payment.cmagcard4"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname71"/>
+            <column name="description" value="##lbl.description71"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="payment.cmagcard5"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname72"/>
+            <column name="description" value="##lbl.description72"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>                
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="refund.cmagcard1"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname73"/>
+            <column name="description" value="##lbl.description73"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="refund.cmagcard2"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname74"/>
+            <column name="description" value="##lbl.description74"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>        
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="refund.cmagcard3"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname75"/>
+            <column name="description" value="##lbl.description75"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="refund.cmagcard4"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname76"/>
+            <column name="description" value="##lbl.description76"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert>
+        <insert tableName="dbpermissions">				
+            <column name="classname" value="refund.cmagcard5"/>
+            <column name="section" value="##lbl.sectioncustomccard"/>
+            <column name="displayname" value="##lbl.displayname77"/>
+            <column name="description" value="##lbl.description77"/>			
+            <column name="userdefined" valueBoolean="false"/>
+        </insert> 
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="PoNumber Sequence 1.4.6 - MySQL" dbms="mysql, Mariadb">
+        <sql>create table ponumber (id integer default 0 not null) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+            insert into ponumber values(0)</sql>		
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id ="Drop tierpricingbak ">       
+        <sql>drop table if exists tierpricingbak </sql>
+    </changeSet>         
+             
+    <changeSet author="Chromis POS" id="drop and rebuild tierpricingchange table 1.4.6" >       
+        <sql>drop table if exists tierpricingchange </sql>
+        <createTable tableName="tierpricingchange" >
+            <column name="productid" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>    
+            <column name="tier1_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier1_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier1_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                         
+            <column name="tier2_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier2_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier2_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="tier3_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier3_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier3_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                                
+            <column name="tier4_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier4_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier4_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="tier5_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier5_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier5_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column> 
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/> 
+            <column name="processed" type="${boolean.type}" defaultValueBoolean="false"/>     
+            <column name="effectivedate" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/> 
+        </createTable>
+        <customChange class="uk.chromis.pos.liquibase.update.SiteGUID" />
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="Add new reports 1.4.6">
+        <insert tableName="report_definition">  
+            <column name="id" value="report047"/>  
+            <column name="report_section" value="Sales"/>  
+            <column name="report_title" value="report.salescommission"/>  
+            <column name="report_file" value="/reports/mysql/sales_commission"/>  
+            <column name="report_search" valueBoolean="true"/>
+            <column name="report_dates" valueBoolean="true"/>            
+        </insert> 
+    </changeSet>
+
+</databaseChangeLog>
+

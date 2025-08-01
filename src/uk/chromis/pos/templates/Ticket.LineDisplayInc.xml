@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<!-- This sales transaction screen is great for Retailers! -->
+<line>
+    <column name="label.item" width="185" align="left" value="&lt;html&gt;#if ($ticketline.isProductCom()) &lt;i&gt;*&amp;nbsp;&amp;nbsp;${ticketline.printName()}&lt;/i&gt; #else ${ticketline.printName()} #end&lt;br&gt;${ticketline.getProductAttSetInstDesc()}"/>
+    <column name="label.item.price.inc" width="60" align="right" value="${ticketline.getSingleRetailPrice()}"/>
+    <column name="label.quantity" width="50" align="right" value="x${ticketline.printMultiply()}"/>
+    <column name="label.price.including" width="100" align="right" value="${ticketline.printValueExcl()}"/>
+</line>
+
+<!-- This sales transaction screen is great for Hospitality!
+<line>
+    <column name="label.item2" width="335" align="left" value="&lt;html&gt;#if ($ticketline.isProductCom()) &lt;i&gt;*&amp;nbsp;&amp;nbsp;${ticketline.printName()}&lt;/i&gt; #else ${ticketline.printName()} #end&lt;br&gt;${ticketline.getProductAttSetInstDesc()}"/>
+    <column name="label.units2" width="50" align="right" value="x${ticketline.printMultiply()}"/>
+    <column name="label.value2" width="50" align="right" value="${ticketline.printValue()}"/>
+</line>
+ -->

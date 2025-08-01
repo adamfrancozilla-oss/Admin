@@ -1,0 +1,21 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+
+payment.addButton("note.50", 50.0);
+payment.addButton("note.20", 20.0);
+payment.addButton("note.10", 10.0);
+payment.addButton("note.5", 5.0);
+payment.addButton("coin.2", 2.0);
+payment.addButton("coin.1", 1.0);
+payment.addButton("coin.50", 0.50);
+payment.addButton("coin.20", 0.20);
+payment.addButton("coin.10", 0.10);
+payment.addButton("coin.05", 0.05);
+payment.addButton("coin.02", 0.02);
+payment.addButton("coin.01", 0.01);

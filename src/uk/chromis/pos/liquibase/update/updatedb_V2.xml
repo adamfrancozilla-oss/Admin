@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+    
+    
+    <include file="uk/chromis/pos/liquibase/update/updateV2_149.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV2_150.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV2_151.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV2_152.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV2_153.xml"/>
+    <include file="uk/chromis/pos/liquibase/update/updateV2_154.xml"/>  
+    <include file="uk/chromis/pos/liquibase/update/updateV2_155.xml"/>       
+    
+    <include file="uk/chromis/pos/liquibase/update/set_version.xml"/>
+
+</databaseChangeLog>

@@ -1,0 +1,48 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.3
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/sales_cashflow");
+
+report.setQuery("select " +
+                    "payments.description, " +
+                    "sum( payments.total ) as payment_total, " +
+                    "(select sites.name from sites where sites.guid = payments.siteguid) as site " +
+                    "from closedcash, payments, receipts " +
+                    "where closedcash.money = receipts.money " +
+                    "and payments.receipt = receipts.id and ?(QBF_FILTER)  " +
+                    "group by payments.siteguid, payments.payment");
+
+report.addDateParameter("closedcash.datestart");
+report.addDateParameter("closedcash.datestart");
+
+report.includeLogo(true);
+
+return report;

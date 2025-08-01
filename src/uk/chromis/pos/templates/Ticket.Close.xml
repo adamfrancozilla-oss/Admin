@@ -1,0 +1,42 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+import uk.chromis.pos.payment.PaymentInfo;
+import uk.chromis.pos.forms.AppLocal;
+import uk.chromis.format.Formats;
+import uk.chromis.commons.dialogs.Receipt;
+
+
+boolean isCash = false;
+String change = "";
+PaymentInfo p = ticket.payments.getFirst();
+
+for (PaymentInfo p : ticket.payments){
+if ("cash".equals(p.getName())) {
+    isCash = true;
+    if (p.getTotal()<0.00){
+       change = Formats.CURRENCY.formatValue(Double.valueOf(p.getTotal()));
+    }else{
+       change =p.printChange();
+    }   
+}
+}
+
+ticket.setProperty("change", change);
+
+new Thread(new Runnable() {
+   void run() {
+     required = Receipt.required(change, isCash, true);
+     receipt.setReceiptRequired(required);
+     try {
+          m_TTP.printTicket(dlSystem.getResourceAsXML("display.Message"));
+         } catch (TicketPrinterException ex) {
+          m_App.getDeviceTicket().getDeviceDisplay().writeVisor(AppLocal.APP_NAME, AppLocal.APP_VERSION);
+         }
+      } 
+ }).start();

@@ -1,0 +1,49 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report034
+*/
+
+
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/chart_chartsalesbycategory");
+
+report.setQuery("select c.id, c.name, " +
+                "sum(t.units) as qty, " +
+                "sum(t.units * t.priceinc) as cattotal " +
+                "from (tickets  inner join receipts as r on tickets.id = r.id)  " +
+                "inner join ((categories as c inner join products as p on c.id = p.category)  " +
+                "inner join (taxes inner join ticketlines as t on taxes.id = t.taxid) on p.id = t.product) on tickets.id = t.ticket  " +
+                "where p.salesobject = true and ?(QBF_FILTER) " +
+                "group by c.id, c.name");
+
+report.addDateParameter("r.datenew");
+report.addDateParameter("r.datenew");
+
+report.includeLogo(true);
+
+report;

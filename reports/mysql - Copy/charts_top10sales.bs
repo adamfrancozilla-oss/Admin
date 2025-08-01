@@ -1,0 +1,63 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/charts_top10sales");
+
+report.setQuery(
+            "select "
+            + " p.reference, "
+            + " p.name, "
+            + " p.pricebuy, "
+            + " p.pricesell,  "
+            + " (sum(t.units)) as units, "
+            + " sum(t.soldprice)-sum(t.taxamount) as subtotal, "
+            + " (sum(t.priceinc * t.units)) as grosstotal, "
+            + " sum(t.taxamount) as taxes "
+            + " from ticketlines as t "
+            + " left outer join products as p on t.product = p.id "
+            + " left outer join tickets as ti on ti.id = t.ticket "
+            + " left outer join receipts as r on r.id = ti.id, taxes "
+            + " where r.id = ti.id "
+            + " and ti.id = t.ticket "
+            + " and t.product = p.id "
+            + " and t.taxid = taxes.id "
+			+ " and p.salesobject = true "
+            + " and ?(QBF_FILTER) "
+            + " group by p.reference, p.name, p.pricebuy, p.pricesell "
+            + " order by grosstotal desc limit 10 "); 
+
+			
+report.addDateParameter("r.datenew");
+report.addDateParameter("r.datenew");
+
+report.includeLogo(true);
+
+report;
+

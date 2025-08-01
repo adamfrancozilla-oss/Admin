@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<output>
+
+    <display>
+        <line>
+            <text align="left" length="10">Order sent to Kitchen</text>
+            <text align="right" length="10">${ticket.printTotal()}</text>
+        </line>
+        <line>
+            <text align="center" length="20">Thank you.</text>
+        </line>
+    </display>
+
+     
+    #foreach ( $ptr in $printers)            
+    <!-- check if the printer output is required -->    
+        #set($required = "no" )
+        #foreach ($ticketline in $ticket.getLines())
+            #if($ticketline.getRemotePrinter() == $ptr )
+                #if(($ticketline.isProductKitchen()) && ($ticketline.getProperty("sendstatus").equals("Cancel") ||  ($ticketline.getProperty("sendstatus").equals("No"))))
+                    #set($required = "yes")
+                #end
+            #end        
+        #end    
+        #if($required == "yes")
+            #doprint( $ptr )        
+        #end
+    #end
+    
+    #macro( doprint $ptr)
+    <ticket printer = "$ptr">    
+        <line></line>
+        <line></line>
+        #if ($ptr == "barprinter") 
+        <line size = "1">
+            <text bold = "true" align="center" length="42">Bar Order</text>
+	</line>
+	    #if ($cancellation)
+		<line size = "3">
+	 	<text bold = "true" align="center" length="21">Cancellation</text>
+		</line>
+	    #end
+        
+        #elseif ($ptr == "kitchenprinter") 
+        <line size = "1">
+            <text bold = "true" align="center" length="42">Kitchen Order</text>
+        </line>
+	    #if ($cancellation)
+		<line size = "3">
+	 	<text bold = "true" align="center" length="21">Cancellation</text>
+		</line>
+	    #end
+ 	#elseif ($ptr == "kitchenprinter2") 
+        <line size = "1">
+            <text bold = "true" align="center" length="42">Kitchen Order 2</text>
+        </line>
+	#if ($cancellation)
+	   <line size = "3">
+	 	<text bold = "true" align="center" length="21">Cancellation</text>
+		</line>
+	    #end
+        #end   
+        <line>
+            <text>==========================================</text>
+        </line>                
+        <line></line>
+
+        <line>
+            <text align="left" length="15">Reference:</text>
+            <text>${ticket.getId().substring(30)}</text>
+        </line>
+	#if ($ticket.getTicketId() >0 )
+        	<line>
+            	    <text align="left" length="15">Receipt:</text>
+            	    <text>${ticket.printId()}</text>
+           	</line>
+	#end
+
+        <line>
+            <text align="left" length="15">Date:</text>
+            <text>${currentDate}</text>
+        </line>
+
+        #if ($ticket.getCustomer())
+        <line>
+            <text align="left" length="15">Customer:</text>
+            <text>${ticket.getCustomer().getName()}</text>
+        </line>
+        <line>
+            <text align="left" length="15"></text>
+            <text align="left" length="15">Account #:</text>
+            <text>${ticket.getCustomer().getTaxid()}</text>
+        </line>
+        #end
+
+
+        #if (${tickettext.place} != ${place})
+        <line>
+            <text align="left" length="15">Table:</text>
+            <text>${place}</text>
+        </line>
+        #end
+        <line></line>
+        <line></line>
+      
+	<line>
+            <text align ="left" length="5">Qty</text>
+            <text align ="left" length="17">Item</text>
+
+        </line>
+        <line>
+            <text>------------------------------------------</text>
+        </line>
+        #foreach ($ticketline in $ticket.getLines())
+            #if($ticketline.getRemotePrinter() == $ptr )
+        	#if(($ticketline.isProductKitchen()) && ($ticketline.getProperty("sendstatus").equals("Cancel") || ($ticketline.getProperty("sendstatus").equals("No"))))
+                    <line ><text align ="left" length="5">${ticketline.printMultiply()}x</text>
+            	    	#if ($ticketline.isProductCom())
+            		    <text align ="left" length="37">--${ticketline.printKitchenName()}</text>
+            	    	#else
+            		    <text align ="left" length="37">${ticketline.printKitchenName()}</text>
+            	    	#end
+        	    </line>
+        	    	#if ($ticketline.getProductAttSetInstId())
+               		    <line>
+  		            <text align ="left" length="42">${ticketline.getProductAttSetInstDesc()}</text>
+		            </line>
+        	    	#end
+     		    #if (${ticketline.getProperty("linenotes")})  
+		  	<line><text align ="left" length="42">-> ${ticketline.getProperty("linenotes")}</text></line>
+		    #end
+	    	#end
+            #end
+        #end
+        <line>
+            <text>------------------------------------------</text>
+        </line>
+        <line>
+            <text align="left" length="15">Server:</text>
+            <text>${ticket.printUser()}</text>
+        </line>
+    </ticket>
+    #end
+    
+</output>

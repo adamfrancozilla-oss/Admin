@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+   
+    <changeSet author="Chromis POS" id="rename display resources v1.5.4">      
+        <sql>
+            UPDATE resources SET NAME='Display.CustomerPaid2' WHERE id ='27';
+            UPDATE resources SET NAME='Display.CustomerTotal' WHERE id ='102';
+            UPDATE resources SET NAME='Display.RefundTotal' WHERE id ='101';
+            UPDATE resources SET NAME='Display.Start' WHERE id ='33';
+            UPDATE resources SET NAME='Display.Ticket2' WHERE id ='35';
+            UPDATE resources SET NAME='Display.TicketChange' WHERE id ='36';
+            UPDATE resources SET NAME='Display.TicketLine' WHERE id ='38';
+            UPDATE resources SET NAME='Display.TicketLineExcl' WHERE id ='93';
+            UPDATE resources SET NAME='Display.TicketLineInc' WHERE id ='94';
+            UPDATE resources SET NAME='Display.TicketTotal' WHERE id ='41';  
+        </sql>                   
+    </changeSet>  
+        
+    <changeSet author="Chromis POS" id="Update resources entries v1.5.4"/>
+    
+    <include file="uk/chromis/pos/liquibase/update/updateresources.xml"/>        
+    <include file="uk/chromis/pos/liquibase/update/populateresources.xml"/>   
+    
+</databaseChangeLog>
+

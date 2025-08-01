@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+
+
+    
+    <changeSet author="Chromis POS" id="Schema Start Marker 1.5.5" />    
+  
+       
+    <changeSet author="Chromis POS" id="add waiter only to users table v1.5.5">      
+        <addColumn tableName="people">
+            <column name="iswaiter" afterColumn="visible" type="${boolean.type}" defaultValueBoolean="false"/> 
+        </addColumn>                    
+    </changeSet>       
+    
+    <changeSet author="Chromis POS" id="Add waiter user role v1.5.5 ">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from roles where id = '0d545440-aece-4119-8bd2-43b6e7a1499e';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="roles">		
+            <column name="id" value="0d545440-aece-4119-8bd2-43b6e7a1499e"/>
+            <column name="name" value="Waiter"/>  
+            <column name="permissions" value="aced0005737200136a6176612e7574696c2e41727261794c6973747881d21d99c7619d03000149000473697a657870000000027704000000027400094d656e752e4578697474001f756b2e6368726f6d69732e706f732e666f726d732e4a50616e656c4d656e7578"/>         
+            <column name="rightslevel" value="1"/>          
+        </insert>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add waiter to tickets table v1.5.5">      
+        <addColumn tableName="tickets">
+            <column name="waiter" afterColumn="customer" type="varchar(40)" /> 
+        </addColumn>                    
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="Schema End Marker 1.5.5" />     
+    
+    <changeSet author="Chromis POS" id="Added FK product -> UOM   v1.5.5" >      
+        <sql>ALTER TABLE products ADD CONSTRAINT `fk_products_buyuom` FOREIGN KEY (`buyunit`) REFERENCES `uom` (`ID`)</sql>
+        <sql>ALTER TABLE products ADD CONSTRAINT `fk_products_buyuom` FOREIGN KEY (`buyunit`) REFERENCES `uom` (`ID`)</sql>
+        <sql>ALTER TABLE products ADD CONSTRAINT `fk_products_stockuom` FOREIGN KEY (`stockunit`) REFERENCES `uom` (`ID`)</sql>                   
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="Refactor printer naming  v1.5.5" >      
+        <sql>UPDATE products SET remoteprinter ='printer3' WHERE remoteprinter='KitchenPrinter'</sql> 
+        <sql>UPDATE products SET remoteprinter ='printer4' WHERE remoteprinter='KitchenPrinter2'</sql> 
+        <sql>UPDATE products SET remoteprinter ='printer1' WHERE remoteprinter='barPrinter'</sql>                   
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id="Schema End Marker 1.5.5" />  
+    
+    
+    
+</databaseChangeLog>
+

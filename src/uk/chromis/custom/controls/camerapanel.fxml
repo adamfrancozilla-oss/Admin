@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+
+
+
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+
+<AnchorPane fx:id="anchorPane" maxHeight="270.0" maxWidth="520.0" minHeight="270.0" minWidth="400.0" prefHeight="270.0" prefWidth="400.0" styleClass="anchorBorder" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Pane layoutX="5.0" layoutY="5.0" maxHeight="255.0" maxWidth="330.0" minHeight="255.0" minWidth="330.0" prefHeight="255.0" prefWidth="330.0">
+        <StackPane fx:id="imagePane" maxHeight="245.0" maxWidth="325.0" minHeight="245.0" minWidth="330.0" prefHeight="245.0" prefWidth="325.0" style="-fx-background-color: #000000;">
+         <children>
+            <ImageView fx:id="photoView" fitHeight="240.0" fitWidth="320.0" pickOnBounds="true" preserveRatio="true" />
+         </children>
+        </StackPane>
+        </Pane>
+      <ToolBar fx:id="cameraButtons" layoutX="335.0" layoutY="3.0" prefHeight="264.0" prefWidth="64.0" />
+    </children>
+</AnchorPane>

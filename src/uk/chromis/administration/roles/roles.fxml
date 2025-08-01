@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="apAnchor" minHeight="700.0" minWidth="1020.0" prefHeight="990.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.roles.RolesController">
+    <children>
+        <Label fx:id="lblSeletedTitle" alignment="CENTER_RIGHT" layoutX="733.0" layoutY="57.0" prefHeight="25.0" prefWidth="250.0" text="label" AnchorPane.rightAnchor="63.0">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label> 
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" prefHeight="6.0" prefWidth="${apAnchor.width-10}" />
+        <HBox fx:id="treeBox" layoutX="436.0" layoutY="85.0" maxHeight="905.0" minHeight="387.0" minWidth="700.0" prefHeight="${apAnchor.height-110}" prefWidth="730.0" AnchorPane.topAnchor="100.0">
+            <children>
+                <Pane fx:id="treePane" maxHeight="902.0" minHeight="700.0" minWidth="650.0" prefHeight="${apAnchor.height-100}" prefWidth="730.0" />
+            </children>
+        </HBox>
+        <TabPane fx:id="tpDataPane" layoutX="16.0" layoutY="85.0" minHeight="189.0" minWidth="399.0" prefHeight="521.0" prefWidth="400.0" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="tabRoles" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.roles1">
+                    <content>
+                        <Pane fx:id="paneImageBox" prefHeight="623.0" prefWidth="399.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="10.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.roleName" />
+                                <TextField fx:id="txtName" layoutX="130.0" layoutY="10.0" maxHeight="27.0" maxWidth="250.0" minHeight="27.0" minWidth="250.0" prefHeight="27.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="40.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.rolesPermissionLevel" />
+                                <Spinner fx:id="spinRightsLevel" layoutX="130.0" layoutY="40.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="60.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <TableView fx:id="mainTable" layoutX="1.0" layoutY="98.0" maxHeight="421.0" maxWidth="400.0" minHeight="371.0" prefHeight="393.0" prefWidth="398.0">
+                                    <columns>
+                                        <TableColumn fx:id="roleName" editable="false" prefWidth="287.0" text="%tablecol.roleName" />
+                                        <TableColumn fx:id="permLevel" minWidth="0.0" prefWidth="109.0" text="%tablecol.permissionLevel" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabReports" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.roles3">
+                    <content>
+                        <Pane fx:id="paneImageBox11" prefHeight="287.0" prefWidth="753.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="10.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.roleName" />
+                                <TextField fx:id="txtReportRoleName" editable="false" layoutX="130.0" layoutY="10.0" maxHeight="25.0" maxWidth="250.0" minHeight="25.0" minWidth="250.0" prefHeight="25.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                        <BorderPane fx:id="imagePane" layoutY="85.0" maxHeight="532.0" maxWidth="399.0" minHeight="404.0" minWidth="399.0" prefHeight="404.0" prefWidth="399.0">
+                           <children>
+                              <ImageView fx:id="reportImage" fitHeight="406.0" fitWidth="399.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </BorderPane>
+                        <Label layoutX="14.0" layoutY="53.0" prefHeight="25.0" prefWidth="278.0" text="%lbl.sampleReport">
+                           <font>
+                              <Font name="System Bold" size="13.0" />
+                           </font>
+                        </Label>
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>
+                <Tab fx:id="tabCustomPermissions" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.roles2">
+                    <content>
+                        <Pane fx:id="paneImageBox1" prefHeight="189.0" prefWidth="399.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="10.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.roleEntry" />
+                                <TextField fx:id="txtCPSection" editable="false" layoutX="130.0" layoutY="10.0" maxHeight="25.0" maxWidth="250.0" minHeight="25.0" minWidth="250.0" prefHeight="25.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="39.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.roleDisplayedName" />
+                                <TextField fx:id="txtCPName" editable="false" layoutX="130.0" layoutY="39.0" maxHeight="25.0" maxWidth="250.0" minHeight="25.0" minWidth="250.0" prefHeight="25.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="68.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.roleClassname" />
+                                <TextField fx:id="txtCPClassName" editable="false" layoutX="130.0" layoutY="68.0" maxHeight="25.0" maxWidth="250.0" minHeight="25.0" minWidth="250.0" prefHeight="25.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <TextArea fx:id="txtCPDescription" editable="false" layoutX="130.0" layoutY="97.0" prefHeight="60.0" prefWidth="250.0" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="97.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.roleDescription" />
+                                <TableView fx:id="customTable" layoutX="1.0" layoutY="173.0" maxHeight="400.0" maxWidth="398.0" minHeight="264.0" prefHeight="318.0" prefWidth="398.0">
+                                    <columns>
+                                        <TableColumn fx:id="displayName" editable="false" prefWidth="150.0" text="%tablecol.customName" />
+                                        <TableColumn fx:id="className" minWidth="0.0" prefWidth="248.0" text="%tablecol.className" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <Pane layoutX="16.0" layoutY="612.0" prefHeight="87.0" prefWidth="399.0" style="-fx-border-color: lightgray;">
+            <children>
+                <Label fx:id="lblDescription" alignment="TOP_LEFT" prefHeight="87.0" prefWidth="399.0">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+            </children>
+        </Pane>         
+    </children>
+</AnchorPane>

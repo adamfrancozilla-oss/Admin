@@ -1,0 +1,35 @@
+#Include elements should not include <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<!-- START OF CATEGORIES SUMMARY -->
+        <line size="1"><text align="center" length="42" bold="true">Product Categories</text></line>
+       	   <line>
+              <text align ="left" length="16" bold="true">Name</text>
+              <text align ="right" length="6" bold="true">Sold</text>
+              <text align ="right" length="10" bold="true">Net</text>
+              <text align ="right" length="10" bold="true">Total</text>
+       	   </line>
+        <line><text>------------------------------------------</text></line>
+            #foreach ($line in $payments.getCategorySalesLines())
+               <line>
+                    <text align ="left" length="16">${line.printCategoryName()}</text>
+                    <text align ="right" length="6">${line.printCategoryUnits()}</text>
+		    <text align ="right" length="10">${line.printCategoryNet()}</text>
+                    <text align ="right" length="10">${line.printCategorySum()}</text>
+               </line>
+            #end
+        <line><text>------------------------------------------</text></line>
+        <line><text align ="left" length="16" bold="true">Total</text>
+            <text align ="right" length="6" bold="true">${payments.printCategorySalesTotalUnits()}</text>
+            <text align ="right" length="10" bold="true">${payments.printCategoryNetTotal()}</text>
+            <text align ="right" length="10" bold="true">${payments.printCategorySalesTotal()}</text>
+        </line>
+        <line></line>
+        <line></line>
+<!-- END OF CATEGORIES SUMMARY -->

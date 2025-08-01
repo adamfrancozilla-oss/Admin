@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import uk.chromis.custom.toggleswitch.ToggleSwitch?>
+<?import uk.chromis.custom.controls.ExtendedComboBox?>
+
+<AnchorPane fx:id="apAnchor" minHeight="700.0" minWidth="1020.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.inventory.StockController">
+    <children>
+        <Label fx:id="lblSeletedTitle" alignment="CENTER_RIGHT" layoutX="733.0" layoutY="57.0" prefHeight="25.0" prefWidth="250.0" text="label" AnchorPane.rightAnchor="63.0">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label> 
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" prefHeight="6.0" prefWidth="${apAnchor.width-10}" />
+        <TabPane fx:id="tpDataPane" layoutX="15.0" layoutY="80.0" maxHeight="220.0" minHeight="220.0" minWidth="974.0" prefHeight="220.0" prefWidth="${apAnchor.width-39}" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="openingTab" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.productGeneral">
+                    <content>
+                        <Pane fx:id="products" maxHeight="190.0" minHeight="190.0" minWidth="974.0" prefHeight="190.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <TextField fx:id="txtReference" editable="false" layoutX="160.0" layoutY="10.0" maxHeight="27.0" maxWidth="150.0" minHeight="27.0" minWidth="120.0" prefHeight="27.0" prefWidth="150.0" />
+                                <TextField fx:id="txtBarcode" editable="false" layoutX="160.0" layoutY="40.0" maxHeight="27.0" maxWidth="150.0" minHeight="27.0" minWidth="150.0" prefHeight="27.0" prefWidth="150.0" />
+                                <TextField fx:id="txtDescription" editable="false" layoutX="160.0" layoutY="70.0" maxHeight="27.0" maxWidth="250.0" minHeight="27.0" minWidth="250.0" prefHeight="27.0" prefWidth="250.0" />
+                                <DatePicker fx:id="date" layoutX="568.0" layoutY="10.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" />  
+                                <Label alignment="CENTER_RIGHT" layoutX="445.0" layoutY="44.0" prefHeight="17.0" prefWidth="120.0" text="%lbl.movementReason" />                                                             
+                                <ExtendedComboBox fx:id="cmbMovementReason" layoutX="569.0" layoutY="40.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="244.0" />  
+                                <Label fx:id="lblTransferTo" alignment="CENTER_RIGHT" layoutX="445.0" layoutY="74.0" prefHeight="17.0" prefWidth="120.0" text="%lbl.transferTo" />
+                                <ExtendedComboBox fx:id="cmbTransferTo" layoutX="569.0" layoutY="70.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="244.0" />
+                                <Label fx:id="lblTransferFrom" alignment="CENTER_RIGHT" layoutX="445.0" layoutY="104.0" prefHeight="17.0" prefWidth="120.0" text="%lbl.transferFrom" />
+                                <ExtendedComboBox fx:id="cmbTransferFrom" layoutX="569.0" layoutY="100.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="244.0" />                                
+                                <Label fx:id="lblReference" alignment="CENTER_RIGHT" layoutX="420.0" layoutY="130.0" maxHeight="25.0" maxWidth="143.0" minHeight="25.0" minWidth="143.0" prefHeight="25.0" prefWidth="143.0" text="%lbl.entryReference" />
+                                <TextField fx:id="txtEntryReference" layoutX="569.0" layoutY="130.0" maxHeight="27.0" maxWidth="244.0" minHeight="27.0" minWidth="120.0" prefHeight="27.0" prefWidth="244.0" />
+                                <Label fx:id="lblsupplier" alignment="CENTER_RIGHT" layoutX="445.0" layoutY="160.0" prefHeight="17.0" prefWidth="120.0" text="%lbl.suppliersName" /> 
+                                <ExtendedComboBox fx:id="cmbSuppliers" layoutX="569.0" layoutY="160.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="244.0" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="40.0" maxHeight="25.0" maxWidth="100.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.plu" />
+                                <Label alignment="CENTER_RIGHT" layoutX="445.0" layoutY="14.0" prefHeight="17.0" prefWidth="120.0" text="%lbl.date" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="70.0" maxHeight="25.0" maxWidth="100.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.ticketDescription" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="10.0" maxHeight="25.0" maxWidth="100.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.itemReference" />
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>                            
+                <Tab fx:id="stockDiaryTab" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.stockDiary">
+                    <content>
+                        <Pane fx:id="diary" maxHeight="190.0" minHeight="190.0" minWidth="874.0" prefHeight="190.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Label alignment="CENTER_RIGHT" layoutX="31.0" layoutY="34.0" prefHeight="17.0" prefWidth="120.0" text="%lbl.sinceDate" />
+                                <DatePicker fx:id="fromDate" layoutX="161.0" layoutY="30.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" />
+                                <Label fx:id="lblIncludePOS" alignment="CENTER_RIGHT" layoutX="14.0" layoutY="68.0" prefHeight="17.0" prefWidth="137.0" text="%lbl.diaryIncludePOS" />
+                                <ToggleSwitch fx:id="tswtPosDetails" layoutX="161.0" layoutY="67.0" prefHeight="18.0" prefWidth="34.0" />
+                        <Label fx:id="maxDays" layoutX="380.0" layoutY="30.0" prefHeight="25.0" prefWidth="277.0" text="%lbl.historyage" />
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>          
+            </tabs>
+        </TabPane>
+
+        <HBox layoutX="14.0" layoutY="305.0" maxHeight="-Infinity" minHeight="270.0" minWidth="1014.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="25.0">
+            <children>
+                <StackPane layoutX="10.0" maxHeight="-Infinity" minHeight="270.0" prefHeight="${apAnchor.height-320}" prefWidth="${apAnchor.width-37}" style="-fx-background-color: transparent;">
+                    <children>
+                        <TableView fx:id="stockDiaryTable" maxHeight="-Infinity" minWidth="609.0" prefHeight="${apAnchor.height-320}" prefWidth="${apAnchor.width-37}">
+                            <columns>
+                                <TableColumn fx:id="transferDate" prefWidth="76.0" styleClass="left" text="%tablecol.date" />
+                                <TableColumn fx:id="entryId" prefWidth="76.0" styleClass="left" text="%tablecol.entryId" />
+                                <TableColumn fx:id="location" minWidth="6.0" prefWidth="146.0" styleClass="left" text="%tablecol.warehouseAddr" />
+                                <TableColumn fx:id="reason" minWidth="6.0" prefWidth="150.0" styleClass="left" text="%tablecol.reason" />
+                                <TableColumn fx:id="product" minWidth="6.0" prefWidth="187.0" styleClass="left" text="%tablecol.productname" />
+                                <TableColumn fx:id="units" minWidth="6.0" prefWidth="60.0" styleClass="center" text="%tablecol.qty" />
+                                <TableColumn fx:id="price" minWidth="6.0" prefWidth="60.0" styleClass="center" text="%tablecol.costPrice" />
+                                <TableColumn fx:id="supplierName" minWidth="6.0" prefWidth="116.0" styleClass="left" text="%tablecol.supplier" />
+                                <TableColumn fx:id="orderNumber" minWidth="6.0" prefWidth="103.0" styleClass="elft" text="%tablecol.poNumber" />
+                                <TableColumn fx:id="user" minWidth="6.0" prefWidth="170.0" styleClass="left" text="%tablecol.userName" />
+                            </columns>
+                        </TableView>
+                        <TableView fx:id="mainTable" maxHeight="-Infinity" minWidth="974.0" prefHeight="${apAnchor.height-320}" prefWidth="${apAnchor.width-37}">
+                            <columns>
+                                <TableColumn fx:id="reference" editable="false" prefWidth="98.0" styleClass="left" text="%tablecol.reference" />
+                                <TableColumn fx:id="barcodeProdTable" editable="false" prefWidth="150.0" styleClass="left" text="%tablecol.barcode" />
+                                <TableColumn fx:id="name" editable="false" prefWidth="262.0" styleClass="left" text="%tablecol.productName" />
+                                <TableColumn fx:id="category" editable="false" prefWidth="147.0" styleClass="left" text="%tablecol.category" />
+                                <TableColumn fx:id="sellIncTax" editable="false" prefWidth="81.0" styleClass="right" text="%tablecol.sellIncTax" />
+                                <TableColumn fx:id="sellPrice" editable="false" prefWidth="72.0" styleClass="right" text="%tablecol.sellPrice" />
+                                <TableColumn fx:id="buyPrice" editable="false" prefWidth="67.0" styleClass="right" text="%tablecol.buyPrice" />
+                                <TableColumn fx:id="selected" prefWidth="58.0" text="%tablecol.selected" />
+                                <TableColumn fx:id="size" prefWidth="69.0" styleClass="center" text="%tablecol.packsize" />
+                                <TableColumn fx:id="qty" prefWidth="86.0" styleClass="center" text="%tablecol.qtypacks" />
+                                <TableColumn fx:id="cost" prefWidth="68.0" styleClass="center" text="%tablecol.costPrice" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </StackPane>
+            </children>
+        </HBox>   
+    </children>
+</AnchorPane>

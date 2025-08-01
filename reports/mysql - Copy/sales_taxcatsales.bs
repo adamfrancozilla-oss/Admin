@@ -1,0 +1,67 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/sales_taxcatsales");
+
+
+report.setQuery("select "
+             + " c.host, "
+             + " c.money, "
+             + " c.dateend, "
+             + " t.name as taxname, "
+             + " p.name as product, "
+             + " sum(tl.units) as qty, "
+             + " sum(tl.priceexc * tl.units) as catprice, "             
+             + " sum(tl.priceinc * tl.units) as cattotal, "
+             + " sum(tl.taxamount) as cattax, "
+             + " tr.rate as rate, "
+             + " CONCAT(t.name,' - ', tr.rate * 100,'%') AS label "
+             + " from "
+             + " closedcash as c , taxes as t, ticketlines as tl "
+             + " left outer join products as p on tl.product = p.id "
+             + " left outer join categories as ca on p.category = ca.id "
+             + " left outer join tickets on tickets.id = tl.ticket "
+             + " left outer join receipts as r on r.id = tickets.id "
+             + " left outer join taxlines as tr on r.id = tr.receipt "
+             + " where "
+             + " p.iscatalog = 1 "
+             + " and c.money = r.money "
+             + " and tl.taxid = t.id "
+             + " and ?(QBF_FILTER) "
+             + " group by c.host, c.money, c.dateend, label, t.name, ca.name, p.name "
+             + " order by c.siteguid, t.name, c.dateend, ca.name");
+
+report.addDateParameter("c.dateend");
+report.addDateParameter("c.dateend");
+
+report.includeLogo(true);
+
+report;

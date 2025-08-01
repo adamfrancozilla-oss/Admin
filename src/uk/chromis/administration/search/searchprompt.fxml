@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="36.0" maxWidth="460.0" minHeight="36.0" minWidth="450.0" prefHeight="36.0" prefWidth="452.0" style="-fx-border-color: #0000ff; -fx-border-width: 2; -fx-border-radius: 3 3 3 3; -fx-background-radius: 3 3 3 3;" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.search.SearchPromptController">
+   <children>
+      <Label fx:id="lblFind" layoutX="5.0" layoutY="6.0" prefHeight="25.0" prefWidth="55.0" text="Find : " />
+      <TextField fx:id="searchStr" layoutX="64.0" layoutY="5.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="218.0" />
+      <Button fx:id="btnSearch" layoutX="290.0" layoutY="6.0" mnemonicParsing="false" onAction="#actionBtnSearch" prefHeight="25.0" prefWidth="70.0" text="Search" />
+      <Button fx:id="btnCancel" layoutX="369.0" layoutY="6.0" mnemonicParsing="false" onAction="#actionBtnCancel" prefHeight="25.0" prefWidth="70.0" text="Cancel" />
+   </children>
+</AnchorPane>

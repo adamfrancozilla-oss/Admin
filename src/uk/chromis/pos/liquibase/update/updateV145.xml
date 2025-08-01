@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="boolean.type" value="boolean" dbms="postgresql"/>
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+    <property name="blob.type" value="bytea" dbms="postgresql"/>
+
+
+
+
+    <changeSet author="Chromis POS" id="New Reports V1.4.5">
+        <insert tableName="report_definition">  
+            <column name="id" value="report044"/>  
+            <column name="report_section" value="Suppliers"/>  
+            <column name="report_title" value="report.supplierlist"/>  
+            <column name="report_file" value="/reports/mysql/supplier_lists"/>  
+        </insert> 
+        <insert tableName="report_definition">  
+            <column name="id" value="report045"/>  
+            <column name="report_section" value="Suppliers"/>  
+            <column name="report_title" value="report.supplierproducts"/>  
+            <column name="report_file" value="/reports/mysql/supplier_products"/>  
+            <column name="report_search" valueBoolean="true"/>
+        </insert> 
+        <insert tableName="report_definition">  
+            <column name="id" value="report046"/>  
+            <column name="report_section" value="Stock"/>  
+            <column name="report_title" value="report.recipes"/>  
+            <column name="report_file" value="/reports/mysql/recipe_ingredients"/>  
+            <column name="report_search" valueBoolean="true"/>
+        </insert> 
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id="remove attrib details from stockcurrent table 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="stockcurrent" columnName="attributesetinstance_id" />
+        </preConditions>        
+        <sql>alter table stockcurrent drop foreign key fk_stockcurrent_attsetinst</sql>
+        <sql>alter table stockcurrent drop index  fk_stockcurrent_attsetinst</sql>
+        <sql>alter table stockcurrent drop column attributesetinstance_id</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="remove attrib details from stockdiary table 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="stockdiary" columnName="attributesetinstance_id" />
+        </preConditions>        
+        <sql>alter table stockdiary drop foreign key fk_stockdiary_attsetinst</sql> 
+        <sql>alter table stockdiary drop index  fk_stockdiary_attsetinst</sql> 
+        <sql>alter table stockdiary drop column attributesetinstance_id</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="remove attrib details from stockadjust table 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="stockadjust" columnName="attributesetinstance_id" />
+        </preConditions>        
+        <sql>alter table stockadjust drop column attributesetinstance_id</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="check for fk_customers_taxcat 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME ='fk_customers_taxcat'
+            </sqlCheck>
+        </preConditions>      
+        <sql>alter table customers drop foreign key fk_customers_taxcat</sql> 
+        <sql>alter table customers drop index  fk_customers_taxcat</sql>
+    </changeSet>
+
+
+
+
+    <changeSet author="Chromis POS" id="check for fk_supplierorders 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE tABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME ='fk_supplierorders'
+            </sqlCheck>
+        </preConditions>      
+        <sql>alter table supplierorders add constraint fk_supplierorders foreign key (supplierid, siteguid) references suppliers(id, siteguid)</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="check for fk_products_suppliers 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE tABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME ='fk_products_suppliers'
+            </sqlCheck>
+        </preConditions>      
+        <sql>alter table productsuppliers add constraint fk_products_suppliers foreign key (supplierid, siteguid) references suppliers(id, siteguid)</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="check for fk_loyaltycards 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE tABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME ='fk_loyaltycards'
+            </sqlCheck>
+        </preConditions>      
+        <sql>alter table loyaltytrans add constraint fk_loyaltycards foreign key (cardnumber,siteguid) references loyaltycards(id, siteguid)</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="check for fk_linetaxrates 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE tABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME ='fk_linetaxrates'
+            </sqlCheck>
+        </preConditions>      
+        <sql>alter table linetaxrates add constraint fk_linetaxrates foreign key (id, line) references ticketlines(ticket, line)</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="check for fk_giftcardtrans 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE tABLE_SCHEMA = DATABASE() AND CONSTRAINT_NAME ='fk_giftcardtrans'
+            </sqlCheck>
+        </preConditions>      
+        <sql>alter table giftcardtrans add constraint fk_giftcardtrans foreign key (cardnumber,siteguid) references giftcards(id, siteguid)</sql>
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add extensions to resources table" >
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="resources" columnName="extension" />
+            </not>
+        </preConditions>
+        <addColumn tableName="resources" >  
+            <column afterColumn="content" 
+                    name="extension"  
+                    type="varchar(10)" >                         
+            </column>  
+        </addColumn>  
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new systemproperties defaultproduct flag" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant ='DEFAULTPRODUCT'
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="DEFAULTPRODUCT"/>
+            <column name="defaultvalue" valueBoolean="true"/>
+            <column name="uservalue" valueBoolean="true"/>
+        </insert> 
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id="add timestamps to required tables if needed" >
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="ticketlines" columnName="rowtimestamp" />
+            </not>
+        </preConditions>            
+        <sql>
+            alter table ticketlines add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql>
+        <sql>
+            alter table tickets add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql>
+        <sql>
+            alter table taxlines add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql>    
+        <sql>
+            alter table linetaxrates add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql> 
+        <sql>
+            alter table payments add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql>  
+        <sql>
+            alter table receipts add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql>  
+        <sql>
+            alter table stockdiary add column rowtimestamp timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        </sql>                                                   
+    </changeSet>
+    
+    <changeSet author="Chromis POS" id ="Drop tierpricingbak ">       
+        <sql>drop table if exists tierpricingbak </sql>
+    </changeSet>         
+                  
+    <changeSet author="Chromis POS" id ="Drop fix tables ">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from databasechangelog where id ='replace tierpricing table 1.4.5'
+            </sqlCheck>
+        </preConditions>        
+        <sql>drop table if exists tierpricingchange </sql>
+        <createTable tableName="tierpricingchange" >
+            <column name="productid" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column> 
+        </createTable>
+    </changeSet>      
+             
+    <changeSet author="Chromis POS" id="replace tierpricing table 1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <columnExists tableName="tierpricing" columnName="id" />
+        </preConditions>
+        <sql>drop table tierpricingchange </sql>
+        <sql>rename table tierpricing to  tierpricingbak</sql>        
+        <createTable tableName="tierpricing" >
+            <column name="productid" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>    
+            <column name="tier1_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier1_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier1_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                         
+            <column name="tier2_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier2_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier2_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="tier3_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier3_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier3_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                                
+            <column name="tier4_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier4_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier4_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="tier5_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier5_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier5_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>   
+        </createTable>
+        
+        
+        <createTable tableName="tierpricingchange" >
+            <column name="productid" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>    
+            <column name="tier1_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier1_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier1_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                         
+            <column name="tier2_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier2_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier2_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="tier3_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier3_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier3_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>                                
+            <column name="tier4_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier4_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier4_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>              
+            <column name="tier5_qty" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="tier5_sellprice" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column>  
+            <column name="tier5_sellpriceinc" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column> 
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/> 
+            <column name="processed" type="${boolean.type}" defaultValueBoolean="false"/>     
+            <column name="effectivedate" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP"/> 
+        </createTable>
+        <customChange class="uk.chromis.pos.liquibase.update.SiteGUID" />
+        <sql>alter table tierpricing add primary key (productid, siteguid)</sql>
+        <customChange class="uk.chromis.pos.liquibase.update.UpdateTierPrices" />
+        <sql>drop table tierpricingbak</sql>
+    </changeSet>                     
+                     
+
+    <changeSet author="Chromis POS" id="add tlvcode column to tickets table">         
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="tickets" columnName="tlvcode" />
+            </not>
+        </preConditions>
+        <addColumn tableName="tickets" >  
+            <column afterColumn="ticketdiscount" 
+                    name="tlvcode"  
+                    type="varchar(255)" >                         
+            </column>  
+        </addColumn> 
+    </changeSet>
+   
+   
+    <changeSet author="Chromis POS" id="alternativeloyaltycards Table v1.4.5">   
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="alternativeloyaltycards"/>
+            </not> 
+        </preConditions>  
+        <createTable tableName="alternativeloyaltycards">
+            <column name="id" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="cardnumber" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>            
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>   
+        </createTable>            
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet>
+      
+    <changeSet author="Chromis POS" id="check if mapping is in sync  1.4.5" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="14">
+                select columnindex from importmappings where targettable = 'products' and target ='isservice' 
+            </sqlCheck>
+        </preConditions>
+        <sql>update importmappings set columnindex = 15 where targettable = 'products' and target ='isservice'</sql>
+        <sql>update importmappings set columnindex = 16 where targettable = 'products' and target ='display'</sql>
+        <sql>update importmappings set columnindex = 17 where targettable = 'products' and target ='isvprice'</sql>
+        <sql>update importmappings set columnindex = 20 where targettable = 'products' and target ='warranty'</sql>
+        <sql>update importmappings set columnindex = 22 where targettable = 'products' and target ='alias'</sql>
+        <sql>update importmappings set columnindex = 25 where targettable = 'products' and target ='iscatalog'</sql>
+        <sql>update importmappings set columnindex = 27 where targettable = 'products' and target ='managestock'</sql>
+        <sql>update importmappings set columnindex = 37 where targettable = 'products' and target ='agerestricted'</sql>
+        <sql>update importmappings set columnindex = 39 where targettable = 'products' and target ='isingredient'</sql> 
+    </changeSet>   
+
+
+</databaseChangeLog>
+

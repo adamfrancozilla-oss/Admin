@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="auxiliary" fx:id="apAnchor" minHeight="700.0" minWidth="1020.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.auxiliary.AuxiliaryController">
+    <children>
+        <Label fx:id="lblSeletedTitle" alignment="CENTER_RIGHT" layoutX="733.0" layoutY="57.0" prefHeight="25.0" prefWidth="250.0" text="label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label> 
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" prefHeight="6.0" prefWidth="990.0" />
+        <TabPane fx:id="tpDataPane" layoutX="15.0" layoutY="80.0" minHeight="316.0" minWidth="940.0" prefHeight="316.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="ingredientsTab" text="%tab.auxiliary1">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="287.0" prefWidth="1002.0">
+                            <children>
+                                <TableView fx:id="auxiliaryTable" layoutX="1.0" layoutY="2.0" prefHeight="285.0" prefWidth="727.0">
+                                    <columns>
+                                        <TableColumn fx:id="auxiliaryReference" prefWidth="200.0" styleClass="left" text="%tablecol.reference" />
+                                        <TableColumn fx:id="auxiliaryDescription" prefWidth="280.0" styleClass="left" text="%tablecol.productName" />
+                                        <TableColumn fx:id="auxiliarySellInc" prefWidth="79.0" styleClass="right" text="%tablecol.sellIncTax" />
+                                        <TableColumn fx:id="auxiliarySell" prefWidth="83.0" styleClass="right" text="%tablecol.sellPrice" />
+                                        <TableColumn fx:id="auxiliaryAssigned" prefWidth="83.0" styleClass="center" text="%tablecol.assign" />
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+            
+            </tabs>
+        </TabPane> 
+        <HBox layoutX="14.0" layoutY="400.0" maxHeight="-Infinity" minHeight="290.0" minWidth="1014.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="14.0">
+            <children>
+                <StackPane layoutX="10.0" maxHeight="-Infinity" minHeight="290.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" style="-fx-background-color: transparent;">
+                 <TableView fx:id="mainTable" layoutX="10.0" minWidth="974.0" prefHeight="${apAnchor.height-415}" prefWidth="1175.0">
+                        <columns>
+                            <TableColumn fx:id="reference" editable="false" prefWidth="140.0" styleClass="left" text="%tablecol.reference" />
+                            <TableColumn fx:id="barcodeProdTable" editable="false" prefWidth="140.0" styleClass="left" text="%tablecol.barcode" />
+                            <TableColumn fx:id="name" editable="false" prefWidth="300.0" styleClass="left" text="%tablecol.productName" />
+                            <TableColumn fx:id="category" editable="false" prefWidth="158.0" styleClass="left" text="%tablecol.category" />
+                            <TableColumn fx:id="sellIncTax" editable="false" prefWidth="100.0" styleClass="right" text="%tablecol.sellIncTax" />
+                            <TableColumn fx:id="sellPrice" editable="false" prefWidth="97.0" styleClass="right" text="%tablecol.sellPrice" />
+                     <TableColumn fx:id="hasAuxiliaries" editable="false" prefWidth="139.0" styleClass="center" text="%tablecol.hasAuxiliaries" />
+                        </columns>
+                    </TableView>
+                </StackPane>
+            </children>
+        </HBox>      
+    </children>
+</AnchorPane>

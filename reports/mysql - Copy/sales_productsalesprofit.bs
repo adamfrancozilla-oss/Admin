@@ -1,0 +1,66 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/sales_productsalesprofit");
+
+
+
+report.setQuery("select "
+                + " p.reference, "
+                + " p.name, "
+                + " p.pricebuy, "
+                + " p.pricesellinc, "
+                + " sum(t.units) as sold_units, "
+                + " sum(t.units * t.buyprice) as cost_value, "
+                + " sum(t.units * t.priceinc) as expected_sales_value, "
+                + " sum(t.units * t.soldprice) as actual_sales_value, "
+                + " sum(t.taxamount) as taxdue, "
+                + " sum(t.units * p.pricesell) - sum(t.units * p.pricebuy) as expected_profit, "
+                + " sum(t.units * t.soldprice) - sum(t.units * t.soldprice -(t.units * t.soldprice/(1+ t.taxrate))) - sum(t.units * p.pricebuy) as actual_profit "
+                + " from "
+                + " (ticketlines as t inner join receipts as r on (t.ticket = r.id)) "
+                + " left outer join products as p on (t.product = p.id) "
+                + " where p.salesobject = true and"
+		+ " ?(QBF_FILTER) "
+                + " group by t.product "
+                + " order by p.reference asc");
+
+
+report.addDateParameter("r.datenew");
+report.addDateParameter("r.datenew");
+
+report.addSearchField("p.reference");
+report.addSearchField("p.name");
+report.addSearchField("p.code");
+
+report.includeLogo(true);
+
+report;

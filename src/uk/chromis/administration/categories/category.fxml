@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+<?import uk.chromis.custom.toggleswitch.ToggleSwitch?>
+<?import uk.chromis.custom.controls.ExtendedComboBox?>
+
+<AnchorPane id="categories" fx:id="apAnchor" minHeight="700.0" minWidth="1020.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.categories.CategoryController">
+    <children>
+        <Label fx:id="lblSeletedTitle" alignment="CENTER_RIGHT" layoutX="733.0" layoutY="57.0" prefHeight="25.0" prefWidth="250.0" text="label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label> 
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" prefHeight="6.0" prefWidth="990.0" />
+        <TabPane fx:id="tpDataPane" layoutX="15.0" layoutY="80.0" minHeight="316.0" minWidth="940.0" prefHeight="316.0" prefWidth="995.0" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab fx:id="tabGeneral" style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.productGeneral">
+                    <content>
+                        <Pane fx:id="paneImageBox" maxWidth="985.0" prefHeight="287.0" prefWidth="985.0" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <TextField fx:id="txtName" layoutX="130.0" layoutY="10.0" maxHeight="27.0" maxWidth="250.0" minHeight="27.0" minWidth="250.0" prefHeight="27.0" prefWidth="250.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 2;" />
+                                <ToggleSwitch fx:id="tswtDisplayButton" layoutX="390.0" layoutY="12.0" maxHeight="18.0" minHeight="18.0" prefHeight="18.0" prefWidth="33.0" />
+                        <TextField fx:id="txtButtonText" layoutX="131.0" layoutY="40.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" />
+                        <ToggleSwitch fx:id="tswtShowText" layoutX="390.0" layoutY="44.0" maxHeight="18.0" minHeight="18.0" prefHeight="18.0" prefWidth="33.0" />
+                                <ExtendedComboBox fx:id="cmbParent" layoutX="130.0" layoutY="70.0" maxHeight="27.0" maxWidth="250.0" minHeight="27.0" minWidth="250.0" prefHeight="27.0" prefWidth="250.0" />
+                                <TextField fx:id="txtDisplayOrder" layoutX="130.0" layoutY="100.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="40.0" />
+                                <ToggleSwitch fx:id="tswtAgeWarning" layoutX="131.0" layoutY="135.0" prefHeight="18.0" prefWidth="32.0" />
+                                <Spinner fx:id="ageSpinner" layoutX="130.0" layoutY="162.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="73.0" />
+                                <Label alignment="CENTER_RIGHT" layoutX="1.0" layoutY="10.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.categoryName" />
+                                <Label alignment="CENTER_RIGHT" layoutX="1.0" layoutY="100.0" maxHeight="79.0" maxWidth="157.0" minHeight="25.0" minWidth="100.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.categoryOrder" />
+                                <Label alignment="CENTER_RIGHT" layoutX="1.0" layoutY="70.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="100.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.parentCategory" />
+                                <Label layoutX="435.0" layoutY="10.0" maxHeight="25.0" minHeight="25.0" prefHeight="25.0" prefWidth="210.0" text="%lbl.displayInPanel" />
+                                <Label layoutX="207.0" layoutY="132.0" maxHeight="25.0" minHeight="25.0" prefHeight="25.0" prefWidth="384.0" text="%lbl.ageWarningCategory" />
+                                <Label fx:id="lblAge" layoutX="206.0" layoutY="162.0" maxHeight="25.0" minHeight="25.0" prefHeight="25.0" prefWidth="364.0" text="%lbl.requiredAge" />
+                        <Label layoutX="435.0" layoutY="40.0" maxHeight="25.0" minHeight="25.0" prefHeight="25.0" prefWidth="210.0" text="%lbl.showCategoryName" />
+                        <Label alignment="CENTER_RIGHT" layoutX="1.0" layoutY="40.0" maxHeight="25.0" maxWidth="125.0" minHeight="25.0" minWidth="125.0" prefHeight="25.0" prefWidth="125.0" text="%lbl.buttonText" />                                                               
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>           
+            </tabs>
+        </TabPane>  
+        <HBox layoutX="14.0" layoutY="400.0" maxHeight="-Infinity" minHeight="290.0" minWidth="1014.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="14.0">
+            <children>
+                <StackPane layoutX="10.0" maxHeight="-Infinity" minHeight="290.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" style="-fx-background-color: transparent;">
+                   <TableView fx:id="mainTable" layoutX="11.0" maxHeight="-Infinity" minWidth="900.0" prefHeight="${apAnchor.height-415}" prefWidth="1175.0">
+                        <columns>
+                            <TableColumn fx:id="name" editable="false" prefWidth="250.0" styleClass="left" text="%tablecol.categoryName" />
+                            <TableColumn fx:id="category" editable="false" prefWidth="180.0" styleClass="left" text="%tablecol.parentCategory" />
+                            <TableColumn fx:id="catOrder" editable="false" prefWidth="100.0" styleClass="left" text="%tablecol.displayOrder" />
+                            <TableColumn fx:id="age" editable="false" prefWidth="119.0" styleClass="center" text="%tablecol.restrictedAge" />
+                        </columns>
+                    </TableView>
+                </StackPane>
+            </children>
+        </HBox>      
+    </children>
+</AnchorPane>

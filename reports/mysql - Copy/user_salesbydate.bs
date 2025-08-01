@@ -1,0 +1,65 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/user_Salesbydate");
+
+report.setQuery("with cte_waiters as ("
+               + "select " 
+               + "p.name as name, " 
+               + "t.ticketid as ticket, " 
+               + "date(r.datenew) as ticketdate, " 
+               + "sum(l.units * l.priceinc) as total, " 
+               + "1 as ticketcount " 
+               + "from " 
+               + "people as p " 
+               + "join tickets as t on p.id=t.ticketowner " 
+               + "join receipts as r on t.id=r.id " 
+               + "join ticketlines as l on l.ticket = t.id " 
+               + "group by t.id) " 
+               + "select " 
+               + "name, " 
+               + "ticketdate as transdate, " 
+               + "sum(total) as total, " 
+               + "count(ticketcount) as tickets " 
+               + "from " 
+               + "cte_waiters " 
+               + "where " 
+               + "?(QBF_FILTER) " 
+               + "group by transdate, name " 
+               + "order by transdate "
+);
+
+report.addDateParameter("ticketdate");
+report.addDateParameter("ticketdate");
+
+report.includeLogo(true);
+
+report;
+

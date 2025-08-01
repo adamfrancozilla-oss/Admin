@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+
+
+    
+    <changeSet author="Chromis POS" id="Schema Start Marker 1.50" />    
+  
+    <changeSet author="Chromis POS" id="add new system property PRODUCTSCRIPT v1.5.0" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'PRODUCTSCRIPT';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="PRODUCTSCRIPT"/>
+            <column name="uservalue" valueBoolean="false"/>
+            <column name="defaultvalue" valueBoolean="false"/>                   
+        </insert>   
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="access.productheld"/>
+            <column name="section" value="##lbl.register"/>
+            <column name="displayname" value="##lbl.displayname82"/>
+            <column name="description" value="##lbl.description82"/>
+            <column name="userdefined" valueBoolean="false"/>            
+        </insert>   
+    </changeSet>
+ 
+    <changeSet author="Chromis POS" id="add new trigger repair option v1.5.0" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from dbpermissions where classname = 'access.triggerrepair';
+            </sqlCheck>
+        </preConditions>        
+        
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="access.triggerrepair"/>
+             <column name="section" value="##lbl.sectiontools"/>
+            <column name="displayname" value="##lbl.displayname83"/>
+            <column name="description" value="##lbl.description83"/>
+            <column name="userdefined" valueBoolean="false"/>            
+        </insert>   
+    </changeSet>
+   
+    <changeSet author="Chromis POS" id="add width and height to places table v1.5.0">      
+        <addColumn tableName="places">
+            <column name="width" afterColumn="y"  type="int" defaultValue="124"/>
+        </addColumn>             
+        <addColumn tableName="places">
+            <column name="height" afterColumn="width"  type="int" defaultValue="70"/>
+        </addColumn>         
+    </changeSet>    
+    
+         
+    <changeSet author="Chromis POS" id="Schema End Marker 1.50" />
+    
+
+</databaseChangeLog>
+

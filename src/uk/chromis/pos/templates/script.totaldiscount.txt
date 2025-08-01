@@ -1,0 +1,66 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.4.8
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+import uk.chromis.pos.ticket.TicketLineInfo;
+import uk.chromis.pos.forms.AppLocal;
+import java.awt.Toolkit;
+import uk.chromis.commons.dialogs.JAlertPane;
+
+        discountRate = 1 - (sales.getInputValue()) / 100;
+	noDiscount = false;
+	discountApplied = false;
+	maxDiscount=false;
+
+    	index = sales.getSelectedIndex();
+        if (discountRate != 1) {
+            if (index >= 0) {
+//      line = ticket.getLine(index);
+                if (ticket.getTicketTotal() > 0.0 && sales.getInputValue() > 0.0) {
+                    for (int number = 0; number < ticket.getLinesCount(); number++) {
+                        line = ticket.getLine(number);
+                        if (line.discountAllowed() && line.getDiscounted().equals("no") && !line.isTierPriced()) {
+                            if (discountRate < (1 - line.getMaxDiscountRate() / 100)) {
+                                maxDiscount = true;
+                            }
+                            sales.applyDiscount(line, sales.getInputValue() / 100);
+                        } else {
+                            if (line.discountNotAllowed()) {
+                                noDiscount = true;
+                            }
+                            discountApplied = true;
+                        }
+                    }
+                    if (maxDiscount) {
+                        JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.totalmaxdiscount"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);
+                        return;
+                    }
+                    if (noDiscount) {
+                        JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.totalcannotdiscount"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);
+                        return;
+                    }
+                    if (discountApplied) {
+                        JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.totaldiscountapplied"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);
+                        return;
+
+                    }
+                }
+                JAlertPane.messageBox(JAlertPane.INFORMATION, AppLocal.getIntString("message.ticketdiscounted"), 16, new Dimension(125, 50), JAlertPane.OK_OPTION);
+            }
+        } else {
+            if (JAlertPane.messageBox(JAlertPane.WARNING, AppLocal.getIntString("message.removediscount"), 16, new Dimension(125, 50), JAlertPane.YES_NO_OPTION) == 5) {
+
+                for (int number = 0; number < ticket.getLinesCount(); number++) {
+                    line = ticket.getLine(number);
+                    if (line.discountAllowed() && line.getDiscounted().equalsIgnoreCase("yes") && !line.isTierPriced()) {
+                        sales.removeDiscount(line);
+                    }
+                }
+		ticket.setTicketDiscountRate(0.00);
+                ticket.setTicketDiscount(0.00);
+            }
+        }

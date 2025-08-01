@@ -1,0 +1,27 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    Copyright (c)2015-2022  
+**    http://www.chromis.co.uk
+**
+**
+**    Updated with Version 1.4.8
+*/
+
+import uk.chromis.commons.dialogs.JAlertPane;
+import java.awt.Dimension;
+import java.lang.Object;
+import java.lang.String;
+
+index = sales.getSelectedIndex(); 
+if (index >= 0) {   
+    line = ticket.getLine(index);   
+    Object[] result = JAlertPane.inputBox(new Dimension(450, 200), "Line Notes", 16,
+                    new Dimension(100, 35), JAlertPane.OK_CANCEL_OPTION,"");
+    if ((Integer) result[0] == 4) {
+         return;
+       }
+    if (!result[1].isEmpty()){
+   	 line.setProperty("linenotes", (String) result[1]); 
+       }
+}

@@ -1,0 +1,63 @@
+/*
+**    Chromis POS  - The New Dynamic Open Source POS
+**
+**    This file is part of Chromis POS Version Chromis V1.5.4
+**    Copyright (c)2015-2023 
+**    
+**    Chromis and previous contributing parties (Unicenta & Openbravo)
+**    http://www.chromis.co.uk
+**
+**    
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+**    MySQL Report
+*/
+
+
+report = new uk.chromis.administration.reporting.ReportBean();
+
+report.setReport("/reports/mysql/closedproducts");
+
+
+report.setQuery("SELECT "
+                + " CLOSEDCASH.HOST, "
+                + " CLOSEDCASH.MONEY, "
+                + " CLOSEDCASH.DATEEND, "
+                + " PRODUCTS.REFERENCE, "
+                + " PRODUCTS.NAME, "
+                + " PRODUCTS.PRICESELLINC AS PRICE, "
+                + " Sum(TICKETLINES.UNITS) AS UNITS, "
+                + " Sum(PRODUCTS.PRICESELLINC *UNITS) AS VALUE, "
+                + " Sum((PRODUCTS.PRICESELLINC)*TICKETLINES.UNITS-(TICKETLINES.SOLDPRICE)*TICKETLINES.UNITS) AS DISCOUNT, "
+                + " Sum((TICKETLINES.SOLDPRICE)*TICKETLINES.UNITS) AS TOTAL "
+                + " FROM ((TICKETS INNER JOIN (TICKETLINES INNER JOIN PRODUCTS ON TICKETLINES.PRODUCT = PRODUCTS.ID) ON TICKETS.ID = TICKETLINES.TICKET) "
+                + " INNER JOIN (RECEIPTS INNER JOIN CLOSEDCASH ON RECEIPTS.MONEY = CLOSEDCASH.MONEY) ON TICKETS.ID = RECEIPTS.ID) "
+                + " WHERE CLOSEDCASH.MONEY = RECEIPTS.MONEY AND RECEIPTS.ID = TICKETS.ID "
+                + " AND TICKETS.ID = TICKETLINES.TICKET AND ?(QBF_FILTER) "
+                + " GROUP BY PRODUCTS.SITEGUID, CLOSEDCASH.HOST, CLOSEDCASH.MONEY, CLOSEDCASH.DATEEND, PRODUCTS.REFERENCE, PRODUCTS.NAME, PRODUCTS.PRICESELLINC "
+                + " ORDER BY PRODUCTS.SITEGUID, PRODUCTS.NAME, CLOSEDCASH.HOST, CLOSEDCASH.DATEEND");
+
+
+report.addDateParameter("CLOSEDCASH.DATEEND");
+report.addDateParameter("CLOSEDCASH.DATEEND");
+
+report.addSearchField("CLOSEDCASH.HOST");
+report.addSearchField("PRODUCTS.REFERENCE");
+report.addSearchField("PRODUCTS.NAME");
+report.addSearchField("PRODUCTS.CODE");
+
+report.includeLogo(true);
+
+report;

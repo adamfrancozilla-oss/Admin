@@ -1,0 +1,60 @@
+#Include elements should not include <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+ -->
+
+<!-- START OF CATEGORIES SUMMARY -->
+    <line size="1">
+        <text align="center" length="42" bold="true">Product Categories</text>
+    </line>
+    <line>
+        <text align ="left" length="16" bold="true">Name</text>
+        <text align ="right" length="6" bold="true">Sold</text>
+        <text align ="right" length="10" bold="true">Net</text>
+        <text align ="right" length="10" bold="true">Total</text>
+    </line>
+    <line><text>------------------------------------------</text></line>
+    #if ( $payments.getParents().size() > 0 )
+        #foreach ($parent in $payments.getParents())
+            <line><text align ="left" bold="true">${parent}</text></line>
+            #foreach ($childline in $payments.getCategorySalesLines())
+	         #if ( ${parent} == ${childline.printParentName()})
+                    <line>
+                 	<text align ="left" length="16"> -${childline.printCategoryName()}</text>
+                    	<text align ="right" length="6">${childline.printCategoryUnits()}</text>
+		        <text align ="right" length="10">${childline.printCategoryNet()}</text>
+                    	<text align ="right" length="10">${childline.printCategorySum()}</text>
+                    </line>
+		#end          
+            #end
+	#end
+    #end
+
+    <line></line>
+
+    #foreach ($childline in $payments.getCategorySalesLines())
+        #if (! ${childline.isParent()})
+            <line>
+                <text align ="left" length="16">${childline.printCategoryName()}</text>
+                <text align ="right" length="6">${childline.printCategoryUnits()}</text>
+	        <text align ="right" length="10">${childline.printCategoryNet()}</text>
+                <text align ="right" length="10">${childline.printCategorySum()}</text>
+            </line>
+        #end
+    #end
+
+    <line><text>------------------------------------------</text></line> 
+    <line>
+        <text align ="left" length="16" bold="true">Total</text>
+        <text align ="right" length="6" bold="true">${payments.printCategorySalesTotalUnits()}</text>
+        <text align ="right" length="10" bold="true">${payments.printCategoryNetTotal()}</text>
+        <text align ="right" length="10" bold="true">${payments.printCategorySalesTotal()}</text>
+    </line>
+    <line></line>
+    <line></line>
+<!-- END OF CATEGORIES SUMMARY -->
+

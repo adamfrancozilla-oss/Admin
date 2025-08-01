@@ -1,0 +1,19 @@
+/*
+    Chromis POS  - Open Source Point of Sale
+    This file is part of Chromis POS Version Chromis V1.5.4
+    Copyright 2015-2022 
+
+    http://www.chromis.co.uk
+*/
+
+
+// MAIN
+group = menu.addGroup("menu.main");
+        group.addPanel("/uk/chromis/images/sale.png", "menu.ticket", "uk.chromis.pos.sales.JPanelTicketSales");
+        group.addPanel("/uk/chromis/images/saleedit.png", "menu.ticketEdit", "uk.chromis.pos.sales.JPanelTicketEdits");
+        group.addPanel("/uk/chromis/images/customerpay.png", "menu.customerPayment", "uk.chromis.pos.customers.CustomersPayment");
+        group.addPanel("/uk/chromis/images/payments.png", "menu.payments", "uk.chromis.pos.panels.JPanelPayments");
+        group.addPanel("/uk/chromis/images/calculator.png", "menu.closeCash", "uk.chromis.pos.panels.JPanelCloseMoney");
+	group.addPanel("/uk/chromis/images/printer.png", "menu.printer", "uk.chromis.pos.panels.JPanelPrinter");
+    	group.addPanel("/uk/chromis/images/timer.png", "menu.checkInCheckOut", "uk.chromis.pos.epm.JPanelEmployeePresence");
+

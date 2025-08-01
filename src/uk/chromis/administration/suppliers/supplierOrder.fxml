@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="apAnchor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="780.0" styleClass="anchorBorder" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Pane prefHeight="400.0" prefWidth="780.0">
+         <children>
+            <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="11.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.orderNumber" />
+            <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="40.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.invoiceName" />
+            <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="70.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.invoiceAddress" />
+            <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="190.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.invoicePhone" />
+            <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="229.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.comments" />
+            <Label alignment="CENTER_RIGHT" layoutX="404.0" layoutY="10.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.shippingCost" />
+            <Label alignment="CENTER_RIGHT" layoutX="404.0" layoutY="40.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.invoiceName" />
+            <Label alignment="CENTER_RIGHT" layoutX="404.0" layoutY="70.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.deliveryAddress" />
+            <Label alignment="CENTER_RIGHT" layoutX="376.0" layoutY="88.0" prefHeight="15.0" prefWidth="149.0" text="%lbl.deliveryAddressLine2">
+               <font>
+                  <Font size="10.0" />
+               </font></Label>
+            <Label alignment="CENTER_RIGHT" layoutX="404.0" layoutY="190.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.invoicePhone" />
+            <Button layoutX="455.0" layoutY="358.0" mnemonicParsing="false" onAction="#createOrder" prefHeight="25.0" prefWidth="138.0" text="%btn.createOrder" />
+            <Button layoutX="615.0" layoutY="359.0" mnemonicParsing="false" onAction="#cancel" prefHeight="25.0" prefWidth="138.0" text="%btn.cancel" />
+            <TextArea fx:id="txtDeliveryComments" layoutX="129.0" layoutY="223.0" prefHeight="119.0" prefWidth="628.0" />
+            <TextField fx:id="txtPONumber" layoutX="127.0" layoutY="10.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" />
+            <TextField fx:id="txtCompanyName" layoutX="127.0" layoutY="40.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtInvoiceAddressLine1" layoutX="127.0" layoutY="70.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtInvoiceAddressLine2" layoutX="127.0" layoutY="100.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtInvoiceAddressLine3" layoutX="127.0" layoutY="130.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtInvoicePostcode" layoutX="127.0" layoutY="160.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="140.0" />
+            <TextField fx:id="txtInvoicePhone" layoutX="127.0" layoutY="190.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="140.0" />
+            <TextField fx:id="txtShipping" layoutX="535.0" layoutY="10.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" />
+            <TextField fx:id="txtDeliveryName" layoutX="535.0" layoutY="40.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtDeliveryAddress1" layoutX="535.0" layoutY="70.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtDeliveryAddress2" layoutX="535.0" layoutY="100.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtDeliveryAddress3" layoutX="535.0" layoutY="130.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="220.0" />
+            <TextField fx:id="txtDeliveryPostcode" layoutX="535.0" layoutY="160.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="140.0" />
+            <TextField fx:id="txtDeliveryPhone" layoutX="535.0" layoutY="190.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="140.0" />
+            <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="160.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.postCode" />
+            <Label alignment="CENTER_RIGHT" layoutX="404.0" layoutY="160.0" prefHeight="25.0" prefWidth="120.0" text="%lbl.postCode" />
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

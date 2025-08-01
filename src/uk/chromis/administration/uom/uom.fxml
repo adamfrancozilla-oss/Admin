@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+/*
+**    Chromis Administration  - Open Source Point of Sale
+**
+**    This file is part of Chromis Administration Version Chromis V1.5.4
+**
+**    Copyright (c) 2015-2023 Chromis & previous Openbravo POS related works   
+**
+**    https://www.chromis.co.uk
+**   
+**    Chromis POS is free software: you can redistribute it and/or modify
+**    it under the terms of the GNU General Public License as published by
+**    the Free Software Foundation, either version 3 of the License, or
+**    (at your option) any later version.
+**
+**    Chromis POS is distributed in the hope that it will be useful,
+**    but WITHOUT ANY WARRANTY; without even the implied warranty of
+**    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**    GNU General Public License for more details.
+**
+**    You should have received a copy of the GNU General Public License
+**    along with Chromis POS.  If not, see <http://www.gnu.org/licenses/>
+**
+*/
+-->
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="apAnchor" minHeight="700.0" minWidth="1020.0" prefWidth="1216.0" xmlns="http://javafx.com/javafx/15.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uk.chromis.administration.uom.UomController">
+    <children>
+        <Label fx:id="lblSeletedTitle" alignment="CENTER_RIGHT" layoutX="733.0" layoutY="57.0" prefHeight="25.0" prefWidth="250.0" text="label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblPanelName" layoutX="10.0" layoutY="57.0" prefHeight="25.0" prefWidth="364.0" text="Label">
+            <font>
+                <Font name="System Bold Italic" size="14.0" />
+            </font>
+        </Label>
+        <Separator fx:id="separator" layoutX="5.0" layoutY="77.0" prefHeight="6.0" prefWidth="990.0" />
+        <TabPane fx:id="tpDataPane" layoutX="15.0" layoutY="80.0" minHeight="316.0" minWidth="974.0" prefHeight="316.0" prefWidth="${apAnchor.width-37}" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab style="-fx-border-radius: 0 6 0 0, 0 5 0 0;" text="%tab.uom">
+                    <content>
+                        <Pane fx:id="pane" minWidth="974.0" prefHeight="287.0" prefWidth="${apAnchor.width-37}" style="-fx-border-color: #d1d4d6;">
+                            <children>
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="10.0" maxHeight="25.0" maxWidth="100.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.uomCode" />
+                                <TextField fx:id="txtUomCode" layoutX="164.0" layoutY="10.0" maxHeight="27.0" maxWidth="233.0" minHeight="27.0" minWidth="120.0" prefHeight="27.0" prefWidth="233.0" style="-fx-border-color: #FF0000; -fx-border-image-width: 1;" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="40.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.description" />
+                                <TextField fx:id="txtUomDescription" layoutX="164.0" layoutY="40.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="232.0" style="-fx-border-color: #FF0000;" />
+                                <TextField fx:id="txtUomFactor" layoutX="164.0" layoutY="70.0" maxHeight="27.0" minHeight="27.0" prefHeight="27.0" prefWidth="80.0" style="-fx-border-color: #FF0000;" text="1.00" />
+                                <Label alignment="CENTER_RIGHT" layoutX="2.0" layoutY="70.0" minHeight="25.0" minWidth="155.0" prefHeight="25.0" prefWidth="155.0" text="%lbl.uomFactor" />
+                            </children>
+                        </Pane>
+                    </content>
+                </Tab>            
+            </tabs>
+        </TabPane>
+        <HBox layoutX="14.0" layoutY="400.0" maxHeight="-Infinity" minHeight="290.0" minWidth="1014.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="14.0">
+            <children>
+                <StackPane layoutX="10.0" maxHeight="-Infinity" minHeight="290.0" prefHeight="${apAnchor.height-415}" prefWidth="${apAnchor.width-37}" style="-fx-background-color: transparent;">
+                    <TableView fx:id="mainTable" layoutX="10.0" maxHeight="-Infinity" minWidth="974.0" prefHeight="${apAnchor.height-415}" prefWidth="1175.0">
+                        <columns>
+                            <TableColumn fx:id="uomCode" editable="false" prefWidth="100.0" text="%tablecol.uomCode" />
+                            <TableColumn fx:id="uomDescription" editable="false" prefWidth="250.0" text="%tablecol.description" />
+                            <TableColumn fx:id="uomFactor" editable="false" prefWidth="120.0" styleClass="right" text="%tablecol.uomFactor" />
+                        </columns>
+                    </TableView>
+                </StackPane>
+            </children>
+        </HBox>  
+    </children>
+</AnchorPane>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.6.xsd
+    http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.6.xsd ">
+
+
+    <property name="boolean.type" value="bit" dbms="mysql"/>   
+    <property name="boolean.type" value="bit" dbms="mariadb"/>  
+    <property name="blob.type" value="mediumblob" dbms="mysql"/>
+    <property name="blob.type" value="mediumblob" dbms="mariadb"/>
+
+
+    
+    <changeSet author="Chromis POS" id="Schema Start Marker 1.5.2" />    
+  
+    <changeSet author="Chromis POS" id="add new system property SWINGFONTSIZE v1.5.2" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'SWINGFONTSIZE';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="SWINGFONTSIZE"/> 
+            <column name="defaultvalue" value="16"/>   
+            <column name="uservalue" value="16"/>                 
+        </insert>    
+    </changeSet>
+ 
+    <changeSet author="Chromis POS" id="reprint last ticket access v1.5.2" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from dbpermissions where classname = 'button.reprintlastticket';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="dbpermissions">		
+            <column name="classname" value="button.reprintlastticket"/>
+            <column name="section" value="##lbl.sectionbuttons"/>
+            <column name="displayname" value="##lbl.displayname84"/>
+            <column name="description" value="##lbl.description84"/>
+            <column name="userdefined" valueBoolean="false"/>            
+        </insert>  
+    </changeSet> 
+ 
+    <changeSet author="Chromis POS" id="add auxiliary possible column to products for  1.5.2">      
+        <addColumn tableName="products">
+            <column name="auxiliarypermitted" afterColumn="retired"  type="${boolean.type}" defaultValueBoolean="false"/>
+        </addColumn>         
+    </changeSet>
+ 
+    <changeSet author="Chromis POS" id="set if auxiliarypermitted if required for  1.5.2">      
+        <sql>
+            update products set auxiliarypermitted = true where  id in (select product from products_com)
+        </sql>         
+    </changeSet>
+ 
+ 
+    <!--    <changeSet author="Chromis POS" id="add new system property passwordcomplexity v1.5.1" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'passwordcomplexity';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="PASSWORDCOMPLEXITY"/>  
+            <column name="defaultvalue" value="0"/>   
+            <column name="uservalue" value="0"/>            
+        </insert>    
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="add new system property passwordhistory v1.5.1" >
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                select count(*) from systemproperties where constant = 'passwordlength';
+            </sqlCheck>
+        </preConditions>
+        <insert tableName="systemproperties">
+            <column name="constant" value="PASSWORDLENGTH"/>  
+            <column name="defaultvalue" value="0"/>   
+            <column name="uservalue" value="0"/>            
+        </insert>    
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id="add password history to people table" >
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="people" columnName="history" />
+            </not>
+        </preConditions>
+        <addColumn tableName="people" >  
+            <column afterColumn="role" 
+                    name="history"  
+                    type="${blob.type}" >                         
+            </column>  
+        </addColumn>  
+        
+        <addColumn tableName="people" >  
+            <column afterColumn="role" 
+                    name="changedate"  
+                    type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP" >                         
+            </column>  
+        </addColumn>         
+    </changeSet>
+  
+  
+    <changeSet author="Chromis POS" id="create blocked password table v1.5.1" >       
+        <createTable tableName="blockedpasswords" >
+            <column name="password" type="varchar(40)">
+                <constraints nullable="false"/>
+            </column>                
+        </createTable>
+    </changeSet> -->
+    
+    <!--
+    New tax coding ready for release
+    
+    <changeSet author="Chromis POS" id="new tax table ready for future use 1.4.8" >      
+        <createTable tableName="tax" > 
+            <column name="id" type="varchar(40)">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar(100)" />             
+            <column name="rate" type="numeric(10,3)" defaultValueNumeric="0.0">
+                <constraints nullable="false"/>
+            </column> 
+            <column name="isfixed" type="${boolean.type}" defaultValueBoolean="false"/> 
+            <column name="active" type="${boolean.type}" defaultValueBoolean="true"/>  
+            <column name="systemobject" type="${boolean.type}" defaultValueBoolean="false"/>  
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>         
+        </createTable>
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet> 
+    
+    <changeSet author="Chromis POS" id="add siteguid to tax 1.4.8"  >                                 
+        <customChange class="uk.chromis.pos.liquibase.update.SingleSiteGUIDTable">
+            <param name="sqlQuery" value="alter table tax add column siteguid varchar(50) not null default"/>
+        </customChange>                                        
+    </changeSet>
+
+    <changeSet author="Chromis POS" id="new producttax table ready for future use 1.4.8" >      
+        <createTable tableName="producttax" > 
+            <column name="productid" type="varchar(40)"/>            
+            <column name="taxid" type="varchar(40)" />  
+            <column name="sflag" type="${boolean.type}" defaultValueBoolean="true"/>       
+        </createTable>
+        <modifySql dbms="mysql, mariadb">
+            <append value=" ENGINE = InnoDB DEFAULT CHARSET=utf8mb4  "/>
+        </modifySql>
+    </changeSet> 
+
+    <changeSet author="Chromis POS" id="add siteguid to producttax 1.4.8"  >                                 
+        <customChange class="uk.chromis.pos.liquibase.update.SingleSiteGUIDTable">
+            <param name="sqlQuery" value="alter table producttax add column siteguid varchar(50) not null default"/>
+        </customChange>                                        
+    </changeSet>
+
+
+    <changeSet author="Chromis POS" id="populate new tax tables 1.4.8" >      
+        <sql>insert into tax (id, name, rate, systemobject) 
+
+            select 
+            id,
+            name,
+            rate,
+            systemobject	
+            from taxes
+            where id not in (select parentid from taxes where parentid is not null);
+
+            insert into producttax (productid, taxid)
+            with  cte_tax as(
+            select 
+            c.name as category,
+            c.id,
+            t.name as taxname,
+            t.rate as rate,
+            t.id as taxid
+            from taxes as t
+            join taxcategories as c on c.id=t.category
+            where t.id  not in (select parentid from taxes where parentid is not null)
+
+            union all
+
+            select
+            c.name as category,
+            c.id,
+            tp.name as taxname,
+            tp.rate as rate,
+            tp.id as taxid
+
+            from taxes as t
+            join taxes as tp on tp.parentid = t.id
+            join taxcategories as c on c.id=t.category
+            ),
+            cte_products as (
+            select 
+            p.id as productid,
+            tc.taxid
+            from products as p
+            join cte_tax as tc on tc.id = p.taxcat
+            )
+
+            select  productid, taxid  from cte_products;
+        </sql>
+    </changeSet> 
+
+
+    <changeSet author="Chromis POS" id="new table changes 1.4.8" >      
+        <sql>
+            alter table linetaxrates drop basename;
+            alter table linetaxrates drop haschildren;
+            alter table taxlines drop primary key;
+            alter table taxlines drop id;
+            alter table taxlines add primary key(sequenceid,siteguid);
+            drop table taxcustcategories;
+            drop table if exists stockchanges;
+            drop table if exists stockadjust;
+        </sql>
+    </changeSet>
+    -->
+</databaseChangeLog>
+
